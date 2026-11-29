@@ -1008,12 +1008,16 @@ function scrollToScale(btn) {
         document.querySelectorAll('.mob-nav-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
     }
-    const center = document.getElementById('workspaceCenter');
-    const sidebar = document.getElementById('clustersSidebar');
-    const insights = document.getElementById('workspaceInsights');
-    if (sidebar) sidebar.style.display = 'none';
-    if (insights) insights.style.display = 'none';
-    if (center) center.style.display = 'flex';
+    // On a phone only one column shows at a time, so switch to the verses
+    // column; on wider screens all three columns stay visible.
+    if (isPhoneLayout()) {
+        const center = document.getElementById('workspaceCenter');
+        const sidebar = document.getElementById('clustersSidebar');
+        const insights = document.getElementById('workspaceInsights');
+        if (sidebar) sidebar.style.display = 'none';
+        if (insights) insights.style.display = 'none';
+        if (center) center.style.display = 'flex';
+    }
 
     // «الميزان» صار قسماً مطويّاً في البطاقة: يُفتح ثم يُمرَّر إليه
     const scale = [...document.querySelectorAll('#cardSections details')].find(d => d.textContent.includes('الموازنة'));
@@ -1297,6 +1301,21 @@ function filterLiveClusters() {
 // Main setTier handles perspective switching
 
 // تبديل الشاشات في وضع الموبايل
+// The one-column phone layout (matches the 900px breakpoint used in loadCluster).
+function isPhoneLayout() {
+    return window.innerWidth <= 900;
+}
+
+// Columns hidden for the phone layout must come back when the window widens,
+// otherwise a desktop is left showing a single column.
+window.addEventListener('resize', () => {
+    if (isPhoneLayout()) return;
+    ['clustersSidebar', 'workspaceCenter', 'workspaceInsights'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = '';
+    });
+});
+
 function mobileSwitchTab(tab, btn) {
     document.querySelectorAll('.mob-nav-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
