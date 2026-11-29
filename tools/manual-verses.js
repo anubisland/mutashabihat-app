@@ -127,4 +127,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { VERSES };
+module.exports = { VERSES, rangeWords, markPhrase, render };
