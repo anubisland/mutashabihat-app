@@ -31,10 +31,19 @@
     padding: 0.7rem 0.8rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--surface);
+    border-inline-start: 4px solid var(--tint-edge);
+    background: var(--tint);
+    --tint: #E3EFEA; --tint-edge: #2F7A62;
 }
-.type-card:hover { border-color: var(--teal); }
-.type-card[aria-current="true"] { border-color: var(--teal); background: var(--teal-soft); }
+/* لون هادئ مختلف لكل بطاقة حتى تتميز المتجاورات */
+.type-card:nth-of-type(5n+2) { --tint: #F4ECD8; --tint-edge: #B08A3E; }
+.type-card:nth-of-type(5n+3) { --tint: #E4E8F3; --tint-edge: #4F5F95; }
+.type-card:nth-of-type(5n+4) { --tint: #F3E4E3; --tint-edge: #A65E5A; }
+.type-card:nth-of-type(5n+5) { --tint: #E6EEF0; --tint-edge: #3E7480; }
+:root[data-theme="dark"] .type-card { --tint: rgba(255, 255, 255, 0.05); }
+.type-card:hover { border-color: var(--tint-edge); }
+.type-card[aria-current="true"] { border-color: var(--tint-edge); box-shadow: 0 0 0 2px var(--tint-edge); }
+.type-card .type-count { color: var(--tint-edge); }
 .type-name { font-weight: 600; }
 .type-count { color: var(--teal); font-weight: 600; font-variant-numeric: tabular-nums; }
 .type-def { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.6; }
