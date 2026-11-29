@@ -11,9 +11,10 @@ const Browse = {
     },
 
     typeCards() {
+        const used = new Set(); // لا يتكرر مثال واحد على بطاقتين
         const card = ([key, name, def]) => {
             const list = Data.ofType(key);
-            const example = this.exampleOf(list);
+            const example = this.exampleOf(list, key, used);
             return `<button class="type-card" data-select="type:${key}">
                 <span class="type-name">${name}</span><span class="type-count">${list.length}</span>
                 <span class="type-def">${def}</span>
@@ -24,11 +25,25 @@ const Browse = {
             <p class="type-group">وتشابه المعنى</p>${card(TYPES.find(([k]) => k === 'siyaq'))}`;
     },
 
-    // مثال حقيقي قصير: الكلمات الملوّنة في آيتين من موضع واحد
-    exampleOf(list) {
+    // مثال حقيقي قصير من فرعَي شجرة موضع واحد، يطابق النوع نفسه:
+    // التقديم = الكلمات نفسها بترتيب آخر، والزيادة = فرع يحوي الآخر وزيادة
+    exampleOf(list, type, used = new Set()) {
+        const keys = ws => ws.map(w => w.n);
+        const fits = (a, b) => {
+            const ka = keys(a), kb = keys(b);
+            if (type === 'taqdim') return ka.length > 1 && ka.join(' ') !== kb.join(' ') && [...ka].sort().join(' ') === [...kb].sort().join(' ');
+            if (type === 'ziyada') { const [s, l] = ka.length < kb.length ? [ka, kb] : [kb, ka]; return s.every(k => l.includes(k)) && l.length > s.length; }
+            if (type === 'kalima') return ka.length === 1 && kb.length === 1 && ka[0].replace(/^[وف]/, '') !== kb[0].replace(/^[وف]/, '');
+            return ka.join(' ') !== kb.join(' ');
+        };
         for (const c of list) {
-            const [a, b] = (c.verses || []).map(v => highlights(v.html)[0]).filter(Boolean);
-            if (a && b && normalize(a) !== normalize(b) && a.split(' ').length <= 3 && b.split(' ').length <= 3) return `${a} / ${b}`;
+            const [a, b] = buildFork(c).branches.map(br => br.words);
+            if (!a || !b || a.length > 3 || b.length > 3 || !fits(a, b)) continue;
+            const show = ws => ws.length ? ws.map(w => w.h).join(' ') : '—';
+            const ex = `${show(a)} / ${show(b)}`;
+            if (used.has(ex)) continue;
+            used.add(ex);
+            return ex;
         }
         return '';
     },
