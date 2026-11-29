@@ -19,6 +19,7 @@ node tools/strip-attributions.js # حذف نسبة الشرح إلى العلم�
 node tools/apply-attribution-manual.js # 54 حذفاً صيغ يدوياً حيث لا تكفي القواعد (attributions-manual.json)
 node tools/classify.js        # تصنيف كل موضع: نوع الفرق (types) ومكانه (location)، من نص الآيات
 node tools/fix-meta.js        # يعيد حساب الصفحة والجزء والحزب والربع لكل آية
+node tools/apply-tawjih-review.js # مراجعة التوجيه آلياً (tools/tawjih-review/*.output.json): التصحيحات، وحالة «روجع آلياً» أو «يحتاج مراجعة عالم»
 node tools/review-report.js   # يكتب docs/review/quran-text-review.md
 ```
 

@@ -1,0 +1,1354 @@
+[
+ {
+  "id": "abas_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_03",
+  "verdict": "fixed",
+  "issues": [
+   "إعراب مضطرب: (فتنفعَه) منصوب لأنه جواب الترجي بعد (لعل) بفاء السببية، لا معطوف على جواب مقدر"
+  ],
+  "fixed": "النصب في (فتنفعه) بعد (أو يذّكر) لأنه جواب للترجي بـ(لعل) بفاء السببية، أي: لعل التزكي يقع منه أو التذكر فتحصل له المنفعة الكبرى بالذكرى."
+ },
+ {
+  "id": "abas_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_13",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_14",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_15",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "abas_16",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_13",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_14",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_15",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_16",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takwir_17",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_01",
+  "verdict": "fixed",
+  "issues": [
+   "إقحام مصطلح علمي (الجاذبية) في التفسير؛ خُفف"
+  ],
+  "fixed": "الانفطار هو الانشقاق والتصدع لبناء السماء المحكم بأمر الله، وانتثار الكواكب تساقطها وتفرقها بعد أن كانت مشدودة بنظام رباني محكم، فكان تصويراً لبدء اختلال النظام الكوني."
+ },
+ {
+  "id": "infitar_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "infitar_13",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_01",
+  "verdict": "fixed",
+  "issues": [
+   "وصف الكبيرة بأنها «محبطة للأعمال» يخالف منهج أهل السنة (الكبائر لا تحبط العمل كله إلا الشرك/الردة)"
+  ],
+  "fixed": "التطفيف هو النقص الطفيف في الكيل والوزن، وتصدير السورة بالويل (وهو وادٍ في جهنم أو الهلاك والدمار) دليل على أن أكل أموال الناس بالباطل ولو في أدنى شيء من كبائر الذنوب."
+ },
+ {
+  "id": "mutaffifin_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_14",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_15",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "mutaffifin_16",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_06",
+  "verdict": "fixed",
+  "issues": [
+   "تفاصيل كيفية أخذ الكتاب (خلع مفاصل العنق وخروج اليد من الصدر) آثار غير مرفوعة ذُكرت كحقيقة؛ خففت إلى «قيل»"
+  ],
+  "fixed": "قيل في الجمع بين الصفتين: تُلوى يده اليسرى وتُغل وراء ظهره، وتُخلع مفاصل عنقه فتخرج يده الشمال من صدره إلى ظهره، فيتناول كتابه بشماله من وراء ظهره خزياً ونكالاً لأنه نبذ كتاب الله وراء ظهره في الدنيا."
+ },
+ {
+  "id": "inshiqaq_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "inshiqaq_13",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_13",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_14",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "burooj_15",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "tariq_10",
+  "verdict": "fixed",
+  "issues": [
+   "تفسير الكيد الإلهي بـ«إحكام التدبير» نوع تأويل؛ الصواب إثباته على وجه المقابلة بما يليق بالله"
+  ],
+  "fixed": "الكيد في حق الله ليس مَكراً مذموماً بل هو كيد يليق بجلاله على وجه المقابلة لكيدهم، بالعدل والحكمة؛ فيملي لهم حتى إذا فرحوا بما أوتوا أخذهم بغتة، فكان تدبيره قاطعاً لدابر كيدهم ومكائدهم ضد النبي صلى الله عليه وسلم والمسلمين."
+ },
+ {
+  "id": "tariq_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_04",
+  "verdict": "fixed",
+  "issues": [
+   "ادعاء ترتيب زمني (القيامة ثم الأعلى) غير صحيح؛ الأعلى أسبق نزولاً في المشهور"
+  ],
+  "fixed": "كان النبي صلى الله عليه وسلم يحرّك لسانه بالقرآن مخافة أن يفوته شيء منه لعظم حرصه، فطمأنه ربه في سورة القيامة وفي سورة الأعلى بالسين الدالة على الاستقبال والتحقيق المؤكد «سَنُقْرِئُكَ فَلَا تَنسَىٰٓ»؛ فالذي يقرئك هو ربك الأعلى القادر الحفيظ."
+ },
+ {
+  "id": "ala_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ala_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_03",
+  "verdict": "fixed",
+  "issues": [
+   "خبر «أوقد عليها ألف عام...» حديث ضعيف ذُكر كحقيقة؛ خُفف إلى «رُوي»"
+  ],
+  "fixed": "الحامية: الموقدة الشديدة السعير التي لا تفتر؛ وقد رُوي أنه أُوقد عليها ألف عام حتى احمرت، ثم ألف عام حتى ابيضت، ثم ألف عام حتى اسودت فهي سوداء مظلمة حامية؛ فجمعت سورة الغاشية بين اشتداد حرارتها ومباشرة دخولهم فيها."
+ },
+ {
+  "id": "ghashiyah_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ghashiyah_12",
+  "verdict": "fixed",
+  "issues": [
+   "ربط «العذاب الأكبر» بالبرزخ بمجرد الموت غير دقيق؛ العذاب الأكبر عذاب جهنم في الآخرة (والآية بعدها: إن إلينا إيابهم)"
+  ],
+  "fixed": "التولي هو الإعراض عن الحق بالبدن والقلب، والكفر هو الجحود والتكذيب؛ فمن جمع بين الإعراض والجحود عذبه الله العذاب الأكبر؛ وعبر بالفاء للتعقيب لبيان ترتب العذاب على توليه وكفره."
+ },
+ {
+  "id": "ghashiyah_13",
+  "verdict": "fixed",
+  "issues": [
+   "عبارة «لا على أحد سواك» تقلب المعنى؛ المراد: لا عليك"
+  ],
+  "fixed": "تقديم الجار والمجرور «إِلَيْنَآ» و «عَلَيْنَا» يفيد الاختصاص المطلق: أي إلينا وحدنا رجوعهم لا إلى غيرنا، وعلينا وحدنا حسابهم لا عليك يا محمد؛ ففي هذا تسلية للنبي صلى الله عليه وسلم وتطمين لقلبه بأن الله هو الحسيب المنتقم من الطغاة."
+ },
+ {
+  "id": "fajr_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_08",
+  "verdict": "fixed",
+  "issues": [
+   "عبارة «منزه عن المكان والحد» من ألفاظ أهل الكلام المجملة التي تُستعمل لنفي العلو؛ حُذفت"
+  ],
+  "fixed": "المرصاد المكان الذي يرصد فيه الراصد ويترقب مرور عدوه ليأخذه بغتة؛ والمعنى أنه لا تخفى عليه خافية من أعمال الظالمين، يمهلهم ولا يهملهم، ومصيرهم المحتوم إليه ليقتص للمظلوم من الظالم."
+ },
+ {
+  "id": "fajr_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_13",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_14",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_15",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_16",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_17",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fajr_18",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_04",
+  "verdict": "fixed",
+  "issues": [
+   "سبب نزول معين باسم شخص (أبي الأشد بن كلدة) ذُكر جزماً وهو مروي بلا ثبوت؛ خُفف وحُذف الاسم"
+  ],
+  "fixed": "قيل: نزلت في بعض جبابرة قريش ممن كان يفتخر بقوته الجسدية؛ فذكّره القرآن بأنه مخلوق في كبد وضعف، وأن قدرة الله قاهرة له في كل لحظة، فلا يغتر بفتوته وبطشه."
+ },
+ {
+  "id": "balad_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_12",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "balad_13",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "shams_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "shams_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "shams_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "shams_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "shams_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "shams_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "shams_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "shams_09",
+  "verdict": "fixed",
+  "issues": [
+   "نسبة إلى «جمهور المفسرين» حُذفت؛ وإشارة «القول الأول» لا تطابق ترتيب الأقوال في النص"
+  ],
+  "fixed": "العقبى: العاقبة والتبعة؛ والضمير في «عُقْبَٰهَا» يعود على الفعلة أو الدمدمة أو الأرض؛ وقيل: الضمير في «يَخَافُ» يعود على الأشقى العاقر أي لم يخف عاقبة جريمته النكراء، والقول بعوده على الله تعالى هو الأجل والأعظم دلالة على كمال القهر والقدرة."
+ },
+ {
+  "id": "layl_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_10",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "layl_11",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "duha_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "duha_02",
+  "verdict": "fixed",
+  "issues": [
+   "الاستشهاد بآية مريم «ولم أكن بدعائك رب شقيا» على حذف الضمير لا يطابق المثال (ليس فيها حذف كاف مفعول)؛ حُذف"
+  ],
+  "fixed": "كمال الأدب الإلهي في التعبير القرآني: أثبت كاف الخطاب في «وَدَّعَكَ» لأن الوداع فراق مع محبة وإكرام، وحذفها في «قَلَىٰ» تكريماً للمصطفى أن يقترن اسمه أو ضميره بلفظ القِلى والكراهة."
+ },
+ {
+  "id": "duha_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "duha_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "duha_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "duha_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "duha_07",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "duha_08",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "sharh_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "sharh_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "sharh_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "sharh_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "sharh_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "sharh_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "teen_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "teen_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "teen_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "teen_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "teen_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "teen_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "alaq_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "alaq_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "alaq_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "alaq_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "alaq_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "alaq_07",
+  "verdict": "fixed",
+  "issues": [
+   "ادعاء إعجاز علمي (الناصية مركز اتخاذ القرار في الدماغ)؛ حُذف وأُبقي التوجيه البلاغي"
+  ],
+  "fixed": "سر تخصيص الناصية بالوصف بالكذب والخطأ: الناصية مقدم الرأس، ووصفها بالكذب والخطإ مجاز مرسل يراد به صاحبها؛ وجعل السفع بها إذلالاً لموضع كبريائه الذي كان يرفع به رأسه استكباراً وعتواً."
+ },
+ {
+  "id": "alaq_08",
+  "verdict": "fixed",
+  "issues": [
+   "تفصيل غيبي بلا دليل («لو بطش واحد منهم بأهل الأرض لأهلكهم») ذُكر كحقيقة؛ استُبدل بوصف القرآن لهم"
+  ],
+  "fixed": "المقابلة الساحقة بين القوتين: أبو جهل يهدد بقوة بشرية ضعيفة فانية (أهل ناديه)، والله يرد عليه بأنه سيدعو الزبانية وهم ملائكة غلاظ شداد؛ فظهرت تفاهة طغيان البشر أمام بأس الجبار وملائكته."
+ },
+ {
+  "id": "alaq_09",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qadr_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qadr_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qadr_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qadr_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qadr_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "bayyinah_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "bayyinah_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "bayyinah_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "bayyinah_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "bayyinah_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "bayyinah_06",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "zalzalah_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "zalzalah_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "zalzalah_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "zalzalah_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "zalzalah_05",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "adiyat_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "adiyat_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "adiyat_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "adiyat_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qariah_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qariah_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qariah_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "qariah_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takathur_01",
+  "verdict": "fixed",
+  "issues": [
+   "نسبة القول إلى عمر بن عبد العزيز و«أئمة التفسير» حُذفت وأُبقي المعنى"
+  ],
+  "fixed": "لطيفة تسمية الموت بالزيارة «حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ»: يُستنبط منها البعث؛ فالزائر لا بد أن يرتحل عن مزاره، والزيارة مؤقتة لا تدوم، والقبر ليس المستقر النهائي بل تليه القيامة الكبرى."
+ },
+ {
+  "id": "takathur_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takathur_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "takathur_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "asr_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "asr_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "humazah_01",
+  "verdict": "fixed",
+  "issues": [
+   "تسمية أشخاص (الأخنس بن شريق والوليد بن المغيرة) بلا ثبوت، وتركيب الجملة يجعلهما مثالاً لـ«عباد الله الصالحين»؛ حُذفت الأسماء"
+  ],
+  "fixed": "الاقتران بين الهمز واللمز: أحدهما باللسان والآخر بالجوارح (العين والحاجب واليد)، وقيل الهمز في الغيبة واللمز في الحضور؛ فجمع الوعيد بين كل صور التحقير والطعن والازدراء لعباد الله الصالحين."
+ },
+ {
+  "id": "humazah_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "humazah_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "humazah_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fil_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fil_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fil_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "fil_04",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "quraysh_01",
+  "verdict": "fixed",
+  "issues": [
+   "نسبة إلى أُبيّ بن كعب (جعلهما سورة واحدة في مصحفه بلا بسملة) حُذفت؛ وهي رواية لا تُذكر جزماً"
+  ],
+  "fixed": "كمال الاتصال البياني: سورة الفيل ذكرت دفع النقمة عنهم بإهلاك عدوهم أبرهة، وسورة قريش ذكرت جلب النعمة بتيسير رحلتي التجارة وحفظ أمنهم ورزقهم."
+ },
+ {
+  "id": "quraysh_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "quraysh_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "maaun_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "maaun_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "kawthar_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "kawthar_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "kawthar_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "kafiroon_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "kafiroon_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "kafiroon_03",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "nasr_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "nasr_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "masad_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "masad_02",
+  "verdict": "fixed",
+  "issues": [
+   "قصة القلادة وقولها «لأنفقنها في عداوة محمد» أثر غير مرفوع ذُكر كحقيقة؛ خُفف إلى «رُوي»"
+  ],
+  "fixed": "المجازاة من جنس العمل: رُوي أنها كانت تتباهى بقلادة فاخرة من جوهر في عنقها وتقول: «لأنفقنها في عداوة محمد»، فأبدلها الله بها في نار جهنم حبلاً غليظاً خشناً من ليف ومسد في عنقها تسحب به إلى الجحيم؛ وكانت تحمل الشوك فصارت تحمل حطب جهنم وزراً على ظهرها."
+ },
+ {
+  "id": "ikhlas_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "ikhlas_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "falaq_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "falaq_02",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "nas_01",
+  "verdict": "ok",
+  "issues": []
+ },
+ {
+  "id": "nas_02",
+  "verdict": "ok",
+  "issues": []
+ }
+]
