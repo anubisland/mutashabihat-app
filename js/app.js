@@ -829,7 +829,7 @@ function renderSidebarList(dataset) {
             <div class="entry-top-meta">
                 <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
                     <span class="entry-order-badge">#${idx + 1}</span>
-                    <span class="entry-category-pill">${c.category || (c.category === 'cross_surah' ? 'متشابه بين السور' : (c.category === 'intra_surah' ? 'متشابه داخلي' : 'ضبط المتشابه'))}</span>
+                    <span class="entry-category-pill">${categoryLabel(c.category)}</span>
                     ${extraBadge}
                 </div>
                 <span class="entry-count-pill">${c.verses.length} آيات</span>
@@ -899,7 +899,7 @@ function loadCluster(index) {
     }
     const catEl = document.getElementById('stageCategoryPill');
     if (catEl) {
-        catEl.textContent = cluster.category;
+        catEl.textContent = categoryLabel(cluster.category);
     }
     document.getElementById('stageTitle').textContent = cluster.title;
     document.getElementById('stageSub').textContent = cluster.subtitle;
@@ -914,98 +914,8 @@ function loadCluster(index) {
         if (centerBtn) mobileSwitchTab('center', centerBtn);
     }
 
-    // تحديث الآيات في العمود الثاني
-    const versesStack = document.getElementById('versesStack');
-    versesStack.innerHTML = '';
-
-    cluster.verses.forEach((v, vIndex) => {
-        const card = document.createElement('div');
-        card.className = `verse-stage-card ${isDimmed ? 'dim-mode' : ''}`;
-        
-        // تحديد اسم السورة بدقة للموضع
-        let verseSurah = v.surahName || (v.surah ? (typeof v.surah === 'string' ? (v.surah.startsWith('سورة') ? v.surah : 'سورة ' + v.surah) : '') : '');
-        if (!verseSurah) {
-            verseSurah = surahsData[currentSurah].name;
-        }
-        verseSurah = verseSurah.replace(/^سورة\s+سورة/, 'سورة').trim();
-        
-        const curSurahName = ((currentMode === 'surah' && surahsData[currentSurah]) ? surahsData[currentSurah].name : (cluster.surahName || (cluster.verses[0] && cluster.verses[0].surah) || '')).replace(/^سورة\s+سورة/, 'سورة').trim();
-        const isOtherSurah = !isSameSurah(verseSurah, curSurahName);
-        const surahLabelShort = isOtherSurah ? getCleanSurahTitle(verseSurah) : getCleanSurahTitle(curSurahName);
-
-        const vAyah = v.ayah || v.verseNum || '';
-        const vQuarter = v.quarter || '';
-        const vPage = v.page || '—';
-        const vPos = v.pos || 'موضع الآية';
-        let vHtml = v.html;
-        if (!vHtml && v.text) {
-            const colorClass = vIndex === 0 ? 'token-cyan token-a' : (vIndex === 1 ? 'token-emerald token-b' : 'token-amber token-c');
-            vHtml = v.text.replace(/«([^»]+)»/g, `<span class="diff-token ${colorClass}">$1</span>`);
-        }
-
-        card.innerHTML = `
-            <div class="card-meta-bar">
-                <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
-                    <span class="pill-ayah-num">آية ${vAyah}</span>
-                    <span class="pill-quarter-name">${vQuarter}</span>
-                    <span class="pill-surah-tag ${isOtherSurah ? 'other-surah' : 'same-surah-gold'}" title="${isOtherSurah ? 'موضع مقارن من سورة أخرى: ' + verseSurah : 'موضع من نفس السورة: ' + curSurahName}">
-                        <i class="fa-solid ${isOtherSurah ? 'fa-arrow-up-right-from-square' : 'fa-book-quran'}"></i>
-                        (${surahLabelShort})
-                    </span>
-                </div>
-                <div class="spatial-pill" onclick="openMushafModal(${activeIndex}, ${vIndex})" title="اضغط لرؤية صفحة المصحف وتحديد مكان الآية">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>صفحة ${vPage} (${vPos}) • عاين الصفحة 🔍</span>
-                </div>
-            </div>
-            <div class="quran-script-body">
-                <span class="quran-quote-mark">«</span>${vHtml || ''}<span class="quran-quote-mark">»</span>
-            </div>
-        `;
-        versesStack.appendChild(card);
-    });
-
-    // تحديث الميزان الدلالي مع ضمان التوافق الكامل مع عدد الآيات
-    const scaleDeck = document.getElementById('scaleDeck');
-    scaleDeck.innerHTML = '';
-
-    let activeScale = Array.isArray(cluster.scale) ? [...cluster.scale] : [];
-
-    // إذا كان عدد الآيات المعروضة أكبر من كفات الميزان، نُكمل كفات الميزان تلقائياً لجميع الآيات المقارنة
-    if (cluster.verses && cluster.verses.length > activeScale.length) {
-        for (let vi = activeScale.length; vi < cluster.verses.length; vi++) {
-            const extraV = cluster.verses[vi];
-            const extraSurah = getCleanSurahTitle(extraV.surahName || extraV.surah || '');
-            const extraAyah = extraV.ayah || extraV.verseNum || '';
-            let extraToken = extraV.tokens ? extraV.tokens.join(' ') : '';
-            activeScale.push({
-                word: `${extraSurah} [آية ${extraAyah}]${extraToken ? ': ' + extraToken : ''}`,
-                note: 'موضع الموازنة المقابل في النظم القرآني'
-            });
-        }
-    }
-
-    activeScale.forEach((s, sIdx) => {
-        const plate = document.createElement('div');
-        const isOddTotal = (activeScale.length % 2 !== 0);
-        const isLastOfOdd = isOddTotal && (sIdx === activeScale.length - 1);
-        plate.className = `scale-plate scale-plate-${sIdx}` + (isLastOfOdd ? ' scale-span-full' : '');
-        const colorVar = sIdx === 0 ? 'var(--diff-1-text)' : (sIdx === 1 ? 'var(--diff-2-text)' : (sIdx === 2 ? 'var(--diff-3-text)' : 'var(--gold-light)'));
-        plate.innerHTML = `
-            <span class="plate-word" style="color: ${colorVar};">
-                ${s.word}
-            </span>
-            <span class="plate-meaning">${s.note || s.weight || ''}</span>
-        `;
-        scaleDeck.appendChild(plate);
-
-        if (sIdx < activeScale.length - 1) {
-            const pivot = document.createElement('div');
-            pivot.className = 'scale-pivot-icon';
-            pivot.innerHTML = `<i class="fa-solid fa-arrows-left-right"></i>`;
-            scaleDeck.appendChild(pivot);
-        }
-    });
+    // البطاقة: الضابط والآيات والأقسام المطويّة (js/card.js)
+    renderClusterCard(cluster, index);
 
     // تحديث التدبر في العمود الثالث
     const meta = surahsData[currentSurah] || { name: 'سورة البقرة' };
@@ -1023,9 +933,6 @@ function loadCluster(index) {
     if (tadabburList) {
         tadabburList.innerHTML = '';
         let tItems = [];
-        if (cluster.alBurhan) {
-            tItems.push({ h: "التوجيه البياني عند أئمة المتشابهات", d: cluster.alBurhan });
-        }
         if (Array.isArray(cluster.tadabbur) && cluster.tadabbur.length > 0) {
             cluster.tadabbur.forEach(t => {
                 tItems.push(typeof t === 'string' ? { h: "سر التفرقة واللطيفة التدبرية", d: t } : t);
@@ -1046,17 +953,7 @@ function loadCluster(index) {
         });
     }
 
-    // تحديث الضابط الشعري
-    const rhymeEl = document.getElementById('rhymeLine');
-    if (rhymeEl) {
-        const rhymeText = cluster.rhyme || cluster.dabit || (cluster.subtitle ? cluster.subtitle : 'ضابط الحفظ المعتمد');
-        rhymeEl.textContent = rhymeText ? `« ${rhymeText} »` : '« ضابط الحفظ المعتمد »';
-    }
-    const ruleSummaryEl = document.getElementById('ruleSummary');
-    if (ruleSummaryEl) {
-        const ruleText = cluster.rule || cluster.dabit || (cluster.alBurhan ? cluster.alBurhan : (cluster.subtitle || ''));
-        ruleSummaryEl.innerHTML = `<strong>ضابط الحفظ:</strong> ${ruleText}`;
-    }
+
 }
 
 // ضبط حجم الخط الحي A+ / A-
@@ -1117,8 +1014,10 @@ function scrollToScale(btn) {
     if (insights) insights.style.display = 'none';
     if (center) center.style.display = 'flex';
 
-    const scale = document.getElementById('scaleDeck');
+    // «الميزان» صار قسماً مطويّاً في البطاقة: يُفتح ثم يُمرَّر إليه
+    const scale = [...document.querySelectorAll('#cardSections details')].find(d => d.textContent.includes('الموازنة'));
     if (scale) {
+        scale.open = true;
         scale.scrollIntoView({ behavior: 'smooth', block: 'start' });
         scale.style.boxShadow = '0 0 25px rgba(212, 175, 55, 0.6)';
         setTimeout(() => { scale.style.boxShadow = 'none'; }, 2000);
@@ -1144,7 +1043,7 @@ function toggleDimMode() {
             btn.style.boxShadow = '';
         }
     }
-    document.querySelectorAll('.verse-stage-card').forEach(c => {
+    document.querySelectorAll('.verse-stage-card, .verse-row').forEach(c => {
         c.classList.toggle('dim-mode', isDimmed);
     });
 }

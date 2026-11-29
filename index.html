@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/card.css">
 </head>
 <body>
 
@@ -401,22 +402,27 @@
                     <h2 id="stageTitle">ميثاق بني إسرائيل: (وَإِذْ أَخَذْنَا مِيثَاقَكُمْ)</h2>
                     <p id="stageSub">مقارنة المواضع: [آية 63] مقابل [آية 83] مقابل [آية 93] داخل سورة البقرة</p>
                 </div>
-                <div>
+                <div class="stage-actions">
+                    <div class="card-mode-toggle" role="group" aria-label="طريقة العرض">
+                        <button type="button" class="card-mode-btn" data-mode="quick" onclick="setCardMode('quick')">مراجعة سريعة</button>
+                        <button type="button" class="card-mode-btn" data-mode="study" onclick="setCardMode('study')">دراسة</button>
+                    </div>
                     <button class="btn-action-tool" onclick="speakDifference()">
                         <i class="fa-solid fa-volume-high"></i> نطق الفارق
                     </button>
                 </div>
             </div>
 
+            <!-- الضابط: أول ما يراه الحافظ (js/card.js) -->
+            <div class="card-dabit" id="cardDabit" hidden></div>
+
             <!-- Verses Container -->
             <div class="verses-compare-stack" id="versesStack">
                 <!-- Populated dynamically -->
             </div>
 
-            <!-- The Rhetorical Contrast Scale (The Balance) -->
-            <div class="scale-contrast-deck" id="scaleDeck">
-                <!-- Direct visual comparison cards -->
-            </div>
+            <!-- القاعدة والموازنة والتوجيه: أقسام تُطوى في المراجعة السريعة -->
+            <div class="card-sections" id="cardSections"></div>
 
         </section>
 
@@ -434,21 +440,6 @@
                 </div>
             </div>
 
-            <!-- Mnemonic Rhyme Anchor -->
-            <div class="insight-deck-card">
-                <div class="deck-title">
-                    <i class="fa-solid fa-scroll"></i>
-                    <span>ضابط الحفظ (منظومة السخاوي والكرماني)</span>
-                </div>
-                <div class="rhyme-deck-box">
-                    <div class="rhyme-verse-line" id="rhymeLine">
-                        « خُذُوا بِقُوَّةٍ فِي الأُولَى وَالثَّالِثَةِ ... وَفِي الوَسَطِ لا تَعْبُدُونَ إلَّا ثَبَتَا »
-                    </div>
-                    <div class="rhyme-rule-summary" id="ruleSummary">
-                        <strong>ضابط الحصر:</strong> الأول (63) والثالث (93) مقرونان برفع الطور، والأوسط (83) ميثاق الوصايا العشر والإحسان.
-                    </div>
-                </div>
-            </div>
 
             <!-- Active Recall Button -->
             <button class="btn-launch-quiz" onclick="openTestModal()">
@@ -1121,6 +1112,7 @@
     </div>
     <div id="dataLoadError" role="alert" hidden style="position:fixed;inset:auto 1rem 2rem;z-index:100000;margin:0 auto;max-width:32rem;padding:1rem;border-radius:12px;background:#7f1d1d;color:#fff;font-family:Cairo,sans-serif;text-align:center"></div>
     <script src="js/search.js"></script>
+    <script src="js/card.js"></script>
     <script src="js/boot.js"></script>
 </body>
 </html>

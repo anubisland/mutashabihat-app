@@ -1,0 +1,216 @@
+/* بطاقة الموضع (js/card.js): الضابط، ثم الآيات متجاورة، ثم أقسام تُطوى.
+   تعتمد على متغيرات الألوان في app.css، فتتبع الوضعين الداكن والفاتح تلقائياً. */
+
+/* العنوان في سطر، وأزرار الوضع والنطق تحته: العمود الأوسط ضيق على الشاشات المتوسطة */
+.active-stage-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+}
+
+.stage-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* ── زر الوضعين ── */
+.card-mode-toggle {
+    display: inline-flex;
+    border: 1px solid var(--border-line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.card-mode-btn {
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+}
+.card-mode-btn.active {
+    background: var(--gold);
+    color: var(--bg-night);
+}
+
+/* ── الضابط ── */
+.card-dabit {
+    margin: 0.75rem 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    background: var(--gold-glow);
+    color: var(--text-main);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+.card-dabit i { color: var(--gold); }
+.card-dabit strong { color: var(--gold); }
+.card-dabit-rhyme {
+    margin-top: 0.35rem;
+    color: var(--text-muted);
+    font-family: var(--font-quran, 'Amiri', serif);
+    font-size: 0.95rem;
+}
+
+/* ── الآيات متجاورة ── */
+#versesStack {
+    display: grid;
+    gap: 0.6rem;
+}
+.verse-row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    background: var(--bg-card-inner);
+}
+.verse-row-ref {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-inline-end: 0.75rem;
+    border-inline-end: 2px solid var(--gold);
+}
+.verse-row-ref.other-surah { border-inline-end-color: var(--emerald); }
+.verse-row-surah {
+    font-weight: 800;
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+.verse-row-ayah {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+.verse-row-ayah::before { content: 'آية '; color: var(--text-muted); font-weight: 600; }
+.verse-row-page {
+    align-self: flex-start;
+    margin-top: 0.2rem;
+    background: transparent;
+    border: 1px solid var(--border-line);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.45rem;
+    cursor: pointer;
+}
+.verse-row-page:hover { color: var(--gold); border-color: var(--gold); }
+
+.verse-row .quran-script-body {
+    font-family: var(--font-quran, 'Amiri', serif);
+    font-size: var(--quran-font-size);
+    line-height: 2.1;
+    color: var(--quran-text);
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    text-align: start;        /* app.css justifies verse text, which spreads short excerpts across the line */
+    text-align-last: auto;
+}
+/* app.css makes highlights inline-block, so a long one cannot wrap and pushes
+   the words before it apart; inline keeps it flowing with the verse. */
+.verse-row .diff-token {
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transform: none;
+}
+.verse-toggle {
+    margin-top: 0.35rem;
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+    padding: 0;
+}
+.verse-toggle:hover { color: var(--gold); }
+
+/* نمط تركيز الفروق (زر «تركيز الفروق») */
+.verse-row.dim-mode .quran-script-body { color: rgba(148, 163, 184, 0.35); }
+.verse-row.dim-mode .diff-token { opacity: 1; }
+
+/* ── الأقسام المطويّة ── */
+.card-sections {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.card-sections details {
+    border: 1px solid var(--border-line);
+    border-radius: 10px;
+    background: var(--bg-card);
+}
+.card-sections summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--text-main);
+}
+.card-sections summary::-webkit-details-marker { display: none; }
+.card-sections summary i { color: var(--text-muted); transition: transform 0.2s; }
+.card-sections details[open] summary i { transform: rotate(180deg); }
+.card-section-body {
+    padding: 0 0.9rem 0.85rem;
+    color: var(--text-main);
+    line-height: 2;
+    font-size: 0.95rem;
+}
+.card-badge-unverified {
+    display: inline-block;
+    margin-inline-start: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+.card-scale {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+}
+.card-scale li {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    background: var(--bg-card-inner);
+}
+.card-scale-word { font-weight: 700; }
+.card-scale-note { color: var(--text-muted); font-size: 0.88rem; }
+
+/* ── الموبايل ── */
+@media (max-width: 640px) {
+    .verse-row { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+    .verse-row-ref {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0 0 0.35rem;
+        border-inline-end: 0;
+        border-bottom: 2px solid var(--gold);
+    }
+    .verse-row-ref.other-surah { border-bottom-color: var(--emerald); }
+    .verse-row-page { margin-top: 0; }
+}

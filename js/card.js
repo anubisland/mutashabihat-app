@@ -1,0 +1,144 @@
+// بطاقة الموضع: الضابط أولاً، ثم الآيات متجاورة، ثم أقسام تُطوى.
+// وضعان: «مراجعة سريعة» (موضع الفرق فقط، والأقسام مطويّة) و«دراسة»
+// (الآية كاملة، والأقسام مفتوحة). يعتمد على دوال app.js: getCleanSurahTitle،
+// isSameSurah، openMushafModal، والمتغيرات currentMode/currentSurah/isDimmed.
+
+const CARD_MODE_KEY = 'mutashabihat.cardMode';
+const EXCERPT_CONTEXT = 3; // كلمات قبل الكلمات الملوّنة وبعدها في المراجعة السريعة
+
+// حقل category يحمل أحياناً رمزاً تقنياً (inter_surah…) وأحياناً موضوعاً عربياً.
+const CATEGORY_LABELS = {
+    inter: 'بين السور', inter_surah: 'بين السور', 'inter-surah': 'بين السور', cross_surah: 'بين السور',
+    intra: 'داخل السورة', intra_surah: 'داخل السورة', intra_inter: 'داخل السورة وخارجها',
+};
+function categoryLabel(cat) {
+    return CATEGORY_LABELS[cat] || cat || 'ضبط المتشابه';
+}
+
+function getCardMode() {
+    try { return localStorage.getItem(CARD_MODE_KEY) === 'study' ? 'study' : 'quick'; }
+    catch (e) { return 'quick'; }
+}
+
+function setCardMode(mode) {
+    try { localStorage.setItem(CARD_MODE_KEY, mode); } catch (e) { /* وضع خاص: يبقى للجلسة فقط */ }
+    document.querySelectorAll('.card-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    document.querySelectorAll('.verse-row').forEach(row => showVerseFull(row, mode === 'study'));
+    document.querySelectorAll('#cardSections details').forEach(d => { d.open = mode === 'study'; });
+}
+
+// يقطع نص الآية إلى ما حول الكلمات الملوّنة، ويضع «…» مكان المحذوف.
+function verseExcerpt(html) {
+    const parts = String(html || '').split(/(<span[^>]*>.*?<\/span>)/);
+    const words = [];
+    for (const p of parts) {
+        if (/^<span/.test(p)) { words.push({ html: p, hl: true }); continue; }
+        for (const w of p.split(/\s+/).filter(Boolean)) words.push({ html: w, hl: false });
+    }
+    if (!words.some(w => w.hl)) return html;
+    const keep = words.map((_, i) =>
+        words.slice(Math.max(0, i - EXCERPT_CONTEXT), i + EXCERPT_CONTEXT + 1).some(w => w.hl));
+    const out = [];
+    words.forEach((w, i) => {
+        if (keep[i]) out.push(w.html);
+        else if (out[out.length - 1] !== '…') out.push('…');
+    });
+    return out.join(' ');
+}
+
+function showVerseFull(row, full) {
+    const body = row.querySelector('.quran-script-body');
+    const btn = row.querySelector('.verse-toggle');
+    if (!body) return;
+    body.innerHTML = full ? row.dataset.full : row.dataset.excerpt;
+    row.classList.toggle('is-full', full);
+    if (btn) btn.innerHTML = full
+        ? '<i class="fa-solid fa-compress"></i> موضع الفرق'
+        : '<i class="fa-solid fa-expand"></i> الآية كاملة';
+}
+
+function verseSurahName(v, cluster) {
+    let name = v.surahName || (v.surah ? (String(v.surah).startsWith('سورة') ? v.surah : 'سورة ' + v.surah) : '');
+    if (!name && currentMode === 'surah' && surahsData[currentSurah]) name = surahsData[currentSurah].name;
+    return String(name || '').replace(/^سورة\s+سورة/, 'سورة').trim();
+}
+
+function renderVerseRows(cluster, clusterIndex) {
+    const stack = document.getElementById('versesStack');
+    stack.innerHTML = '';
+    const homeName = currentMode === 'surah' && surahsData[currentSurah] ? surahsData[currentSurah].name : '';
+    const full = getCardMode() === 'study';
+    cluster.verses.forEach((v, vIndex) => {
+        const surah = verseSurahName(v, cluster);
+        const other = homeName && !isSameSurah(surah, homeName);
+        const html = v.html || v.textHtml || v.text || '';
+        const row = document.createElement('div');
+        row.className = `verse-row ${isDimmed ? 'dim-mode' : ''}`;
+        row.dataset.full = html;
+        row.dataset.excerpt = verseExcerpt(html);
+        row.innerHTML = `
+            <div class="verse-row-ref ${other ? 'other-surah' : ''}">
+                <span class="verse-row-surah">${getCleanSurahTitle(surah)}</span>
+                <span class="verse-row-ayah">${v.ayah || v.verseNum || ''}</span>
+                <button class="verse-row-page" type="button" onclick="openMushafModal(${clusterIndex}, ${vIndex})"
+                        title="عرض موضع الآية في صفحة المصحف">
+                    <i class="fa-solid fa-book-open"></i> ص ${v.page || '—'}
+                </button>
+            </div>
+            <div class="verse-row-text">
+                <div class="quran-script-body"></div>
+                <button class="verse-toggle" type="button"></button>
+            </div>`;
+        row.querySelector('.verse-toggle').addEventListener('click', () => showVerseFull(row, !row.classList.contains('is-full')));
+        showVerseFull(row, full);
+        stack.appendChild(row);
+    });
+}
+
+function renderDabit(cluster) {
+    const box = document.getElementById('cardDabit');
+    if (!box) return;
+    // الضابط النثري أولاً، والبيت (إن وُجد واختلف عنه) سطراً ثانياً
+    const dabit = cluster.dabit || cluster.rhyme || '';
+    const rhyme = cluster.rhyme && cluster.rhyme !== dabit ? cluster.rhyme : '';
+    box.hidden = !dabit;
+    box.innerHTML = dabit
+        ? `<i class="fa-solid fa-lightbulb"></i> <strong>الضابط:</strong> ${dabit}` +
+          (rhyme ? `<div class="card-dabit-rhyme">${rhyme}</div>` : '')
+        : '';
+}
+
+// «قال الكرماني…» وأمثالها لم تُطابَق بالكتب بعد، فيُعرض التوجيه بوصفه مقترحاً.
+const UNVERIFIED_NOTE = '<span class="card-badge-unverified">مقترح، لم يُراجَع على كتب التوجيه</span>';
+
+function section(title, body, extraTitle = '') {
+    if (!body) return '';
+    return `<details><summary><span>${title} ${extraTitle}</span><i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="card-section-body">${body}</div></details>`;
+}
+
+function scaleHtml(cluster) {
+    const rows = (cluster.scale || []).filter(s => s && s.word);
+    if (!rows.length) return '';
+    return `<ul class="card-scale">${rows.map(s =>
+        `<li><span class="card-scale-word">${s.word}</span><span class="card-scale-note">${s.note || s.weight || ''}</span></li>`).join('')}</ul>`;
+}
+
+function renderCardSections(cluster) {
+    const box = document.getElementById('cardSections');
+    if (!box) return;
+    box.innerHTML = [
+        section('القاعدة', cluster.rule),
+        section('الموازنة بين المواضع', scaleHtml(cluster)),
+        section('التوجيه', cluster.alBurhan, UNVERIFIED_NOTE),
+    ].join('');
+    const open = getCardMode() === 'study';
+    box.querySelectorAll('details').forEach(d => { d.open = open; });
+}
+
+function renderClusterCard(cluster, clusterIndex) {
+    renderDabit(cluster);
+    renderVerseRows(cluster, clusterIndex);
+    renderCardSections(cluster);
+    document.querySelectorAll('.card-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === getCardMode()));
+}
