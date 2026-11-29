@@ -214,3 +214,35 @@
     .verse-row-ref.other-surah { border-bottom-color: var(--emerald); }
     .verse-row-page { margin-top: 0; }
 }
+
+/* ── تصنيف المتشابه ── */
+.type-tag {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-line);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-inline-end: 0.25rem;
+}
+.type-tag.type-siyaq, .type-tag.type-location { color: var(--text-muted); }
+#stageCategoryPill { background: none; border: 0; padding: 0; }
+.type-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+.type-filter select {
+    flex: 1;
+    background: var(--bg-card-inner);
+    color: var(--text-main);
+    border: 1px solid var(--border-line);
+    border-radius: 8px;
+    padding: 0.3rem 0.5rem;
+    font: inherit;
+}
+.cluster-entry-card[hidden] { display: none !important; }

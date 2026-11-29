@@ -829,7 +829,7 @@ function renderSidebarList(dataset) {
             <div class="entry-top-meta">
                 <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
                     <span class="entry-order-badge">#${idx + 1}</span>
-                    <span class="entry-category-pill">${categoryLabel(c.category)}</span>
+                    ${typeTagsHtml(c)}
                     ${extraBadge}
                 </div>
                 <span class="entry-count-pill">${c.verses.length} آيات</span>
@@ -845,6 +845,7 @@ function renderSidebarList(dataset) {
     spacer.style.flexShrink = '0';
     spacer.style.width = '100%';
     container.appendChild(spacer);
+    applyTypeFilter();
 }
 
 function normalizeSurahName(name) {
@@ -899,7 +900,7 @@ function loadCluster(index) {
     }
     const catEl = document.getElementById('stageCategoryPill');
     if (catEl) {
-        catEl.textContent = categoryLabel(cluster.category);
+        catEl.innerHTML = typeTagsHtml(cluster);
     }
     document.getElementById('stageTitle').textContent = cluster.title;
     document.getElementById('stageSub').textContent = cluster.subtitle;

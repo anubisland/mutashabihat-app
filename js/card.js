@@ -142,3 +142,42 @@ function renderClusterCard(cluster, clusterIndex) {
     renderCardSections(cluster);
     document.querySelectorAll('.card-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === getCardMode()));
 }
+
+// ── تصنيف المتشابه (tools/classify.js يكتب c.types و c.location) ──
+// الأسماء نفسها في tools/classify.js؛ تُعدَّل في الموضعين معاً.
+const TYPE_LABELS = {
+    taqdim: 'تقديم وتأخير', ziyada: 'زيادة ونقص', harf: 'إبدال حرف', tarif: 'تعريف وتنكير',
+    ifrad: 'اختلاف الصيغة', damir: 'الغيبة والخطاب', tadhkir: 'تذكير وتأنيث', idgham: 'إدغام وفك',
+    fasila: 'اختلاف الفاصلة', kalima: 'إبدال كلمة', siyaq: 'تشابه في المعنى والسياق',
+};
+const LOCATION_LABELS = { intra: 'داخل السورة', pair: 'بين سورتين', multi: 'بين عدة سور' };
+
+function typeTagsHtml(c) {
+    const types = (c.types || []).map(t => `<span class="type-tag type-${t}">${TYPE_LABELS[t] || t}</span>`).join('');
+    const loc = c.location ? `<span class="type-tag type-location">${LOCATION_LABELS[c.location]}</span>` : '';
+    return types + loc;
+}
+
+function populateTypeFilter() {
+    const sel = document.getElementById('typeFilter');
+    if (!sel || sel.options.length > 1) return;
+    for (const [code, label] of Object.entries(TYPE_LABELS)) sel.add(new Option(label, code));
+}
+
+// يخفي في القائمة المواضع التي ليست من النوع المختار، دون تغيير ترقيمها.
+function applyTypeFilter() {
+    const sel = document.getElementById('typeFilter');
+    const type = sel ? sel.value : '';
+    const clusters = getCurrentClusters();
+    let shown = 0;
+    clusters.forEach((c, i) => {
+        const match = !type || (c.types || []).includes(type);
+        const card = document.getElementById(`cluster-card-${i}`);
+        if (card) card.hidden = !match;
+        if (match) shown++;
+    });
+    const count = document.getElementById('clustersCount');
+    if (count) count.textContent = type ? `${shown} من ${clusters.length} موضعاً` : `${clusters.length} موضعاً`;
+}
+
+populateTypeFilter();
