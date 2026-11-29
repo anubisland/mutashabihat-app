@@ -15,6 +15,8 @@ node tools/manual-verses.js   # 49 آية أعيد بناؤها يدوياً ب�
 node tools/rewrite-clusters.js # إعادة صياغة شرح المجموعات التي بُني شرحها على نص خاطئ
 node tools/apply-quote-fixes.js # 56 اقتباساً في الشرح تُطابَق بالمصحف (quote-fixes.json ثابت: لا تُعِد توليده هنا)
 node tools/rebuild-mnemonics.js # ضابط نثري دقيق بدل الأبيات التي تقتبس بغير لفظ المصحف
+node tools/strip-attributions.js # حذف نسبة الشرح إلى العلماء («قال الكرماني…»): لم تُوثَّق بالكتب
+node tools/apply-attribution-manual.js # 54 حذفاً صيغ يدوياً حيث لا تكفي القواعد (attributions-manual.json)
 node tools/fix-meta.js        # يعيد حساب الصفحة والجزء والحزب والربع لكل آية
 node tools/review-report.js   # يكتب docs/review/quran-text-review.md
 ```
