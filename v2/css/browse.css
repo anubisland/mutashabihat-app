@@ -1,0 +1,82 @@
+/* مداخل التصفح وقائمة المواضع */
+
+.axis-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+    padding: 0.75rem;
+    position: sticky; top: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    z-index: 1;
+}
+.axis-tab {
+    border: 0;
+    background: none;
+    padding: 0.45rem 0;
+    border-radius: var(--radius-sm);
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+.axis-tab[aria-selected="true"] { background: var(--teal); color: var(--surface); }
+
+.axis-body { padding: 0.75rem; display: grid; gap: 0.4rem; }
+
+/* بطاقات أنواع الفرق: التصنيف هو المدخل الأول */
+.type-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.6rem;
+    text-align: start;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.type-card:hover { border-color: var(--teal); }
+.type-card[aria-current="true"] { border-color: var(--teal); background: var(--teal-soft); }
+.type-name { font-weight: 600; }
+.type-count { color: var(--teal); font-weight: 600; font-variant-numeric: tabular-nums; }
+.type-def { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.6; }
+.type-example { grid-column: 1 / -1; font-family: var(--font-quran); color: var(--gold); font-size: 1rem; }
+.type-group { margin: 0.6rem 0 0.1rem; color: var(--ink-soft); font-size: 0.8rem; }
+
+.surah-row, .juz-chip {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border: 0; border-radius: var(--radius-sm);
+    background: none; padding: 0.4rem 0.6rem; text-align: start;
+}
+.surah-row:hover, .juz-chip:hover { background: var(--surface-2); }
+.surah-row[aria-current="true"], .juz-chip[aria-current="true"] { background: var(--teal-soft); color: var(--teal); font-weight: 600; }
+.surah-num { color: var(--ink-soft); font-size: 0.8rem; min-width: 2rem; }
+.surah-name { flex: 1; }
+.surah-count { color: var(--ink-soft); font-size: 0.8rem; }
+.juz-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3rem; }
+.juz-chip { justify-content: center; border: 1px solid var(--line); }
+
+/* قائمة المواضع */
+.list-head { padding: 1rem 1rem 0.5rem; position: sticky; top: 0; background: var(--paper); z-index: 1; }
+.list-head h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.list-head p { margin: 0.1rem 0 0; color: var(--ink-soft); font-size: 0.85rem; }
+.list-items { list-style: none; margin: 0; padding: 0 0.75rem 2rem; display: grid; gap: 0.4rem; }
+.item {
+    width: 100%;
+    text-align: start;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 0.65rem 0.8rem;
+}
+.item:hover { border-color: var(--line); }
+.item[aria-current="true"] { border-color: var(--teal); box-shadow: inset 3px 0 0 var(--teal); }
+.item-refs { color: var(--ink-soft); font-size: 0.78rem; }
+.item-title { display: block; font-weight: 500; line-height: 1.6; margin: 0.15rem 0 0.3rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.chip {
+    font-size: 0.72rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+}
+.chip.muted { background: var(--surface-2); color: var(--ink-soft); }

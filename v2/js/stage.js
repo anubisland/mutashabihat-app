@@ -1,0 +1,74 @@
+// مسرح الموضع: الشجرة في الأعلى، وبجانبها التدبر — «لماذا جاء هنا بهذا اللفظ؟».
+// الضغط على فرع يعرض سياقه في سورته؛ و«المسبار» يُخفي الفروع للاختبار.
+
+const Stage = {
+    current: null,
+    fork: null,
+    active: 0,
+
+    show(c) {
+        this.current = c;
+        this.fork = buildFork(c);
+        this.active = 0;
+        const tags = (c.types || []).map(t => `<span class="chip">${TYPE_NAME[t]}</span>`).join('');
+        document.getElementById('stage').innerHTML = `
+            <button class="back-btn" type="button" data-back="list">→ المواضع</button>
+            <header class="stage-head">
+                <div class="chips">${tags}<span class="chip muted">${LOCATION_NAME[c.location] || ''}</span></div>
+                <h1 class="stage-title">${c.title}</h1>
+            </header>
+            <div class="stage-grid">
+                <section class="tree-pane" aria-label="شجرة التفرّع">
+                    <div id="forkHost">${renderFork(c, this.fork, { active: 0 })}</div>
+                    ${c.dabit || c.rhyme ? `<p class="dabit"><b>الضابط</b> ${c.dabit || c.rhyme}</p>` : ''}
+                    <div class="tree-actions">
+                        <button type="button" class="pill" data-action="quiz">المسبار: اختبر نفسك</button>
+                        <button type="button" class="pill ghost" data-action="full">الآيات كاملة</button>
+                    </div>
+                    <div id="fullVerses" hidden></div>
+                </section>
+                <aside class="why-pane" id="whyPane" aria-live="polite"></aside>
+            </div>`;
+        this.renderWhy();
+        document.getElementById('stage').scrollTop = 0;
+    },
+
+    selectBranch(k) {
+        this.active = k;
+        document.querySelectorAll('#forkHost .branch').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.branch) === k)));
+        this.renderWhy();
+    },
+
+    // التدبر: سياق الفرع المختار أولاً، ثم ما يربط المواضع كلها
+    renderWhy() {
+        const c = this.current, b = this.fork.branches[this.active];
+        const branchNotes = b.verses.map(i => {
+            const v = c.verses[i];
+            const scale = (c.scale || [])[i];
+            const note = v.contextNote || (scale && (scale.note || scale.weight)) || '';
+            return `<div class="why-verse hue-${this.active % 4}">
+                <div class="why-ref">${verseSurah(v, c)} · آية ${v.ayah}</div>
+                <p class="why-text">${v.html}</p>
+                ${note ? `<p class="why-note">${note}</p>` : ''}
+            </div>`;
+        }).join('');
+        const tadabbur = (Array.isArray(c.tadabbur) ? c.tadabbur : c.tadabbur ? [c.tadabbur] : [])
+            .map(t => (typeof t === 'string' ? { h: 'تدبّر', d: t } : t));
+        document.getElementById('whyPane').innerHTML = `
+            <h2 class="why-title">لماذا جاء هنا بهذا اللفظ؟</h2>
+            ${branchNotes}
+            ${c.rule ? `<section class="why-block"><h3>الربط بين المواضع</h3><p>${c.rule}</p></section>` : ''}
+            ${c.alBurhan ? `<section class="why-block"><h3>التوجيه <span class="badge">مقترح، لم يُراجَع</span></h3><p>${c.alBurhan}</p></section>` : ''}
+            ${tadabbur.map(t => `<section class="why-block"><h3>${t.h || 'تدبّر'}</h3><p>${t.d}</p></section>`).join('')}`;
+    },
+
+    toggleFull() {
+        const box = document.getElementById('fullVerses');
+        box.hidden = !box.hidden;
+        if (!box.hidden && !box.innerHTML) {
+            const c = this.current;
+            box.innerHTML = c.verses.map(v => `<div class="full-verse"><span class="full-ref">${verseSurah(v, c)} ${v.ayah} · ص ${v.page || '—'}</span>
+                <p>${v.html}</p></div>`).join('');
+        }
+    },
+};

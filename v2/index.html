@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معراج الإتقان — متشابهات القرآن</title>
+    <meta name="theme-color" content="#F2F4F1">
+    <link rel="icon" href="../app-icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/browse.css">
+    <link rel="stylesheet" href="css/stage.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="./">
+            <img src="../app-icon.svg" alt="" width="34" height="34">
+            <span class="brand-name">معراج الإتقان</span>
+            <span class="brand-sub">متشابهات القرآن الكريم</span>
+        </a>
+        <label class="search">
+            <span class="visually-hidden">ابحث في المصحف</span>
+            <input id="search" type="search" autocomplete="off" placeholder="اكتب ما تحفظه من آية… فتظهر نظائرها في المصحف كله">
+        </label>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">◐</button>
+    </header>
+
+    <main class="layout">
+        <!-- مداخل التصفح: نوع الفرق أولاً، ثم السورة، ثم الجزء -->
+        <nav class="browse" aria-label="طرق التصفح">
+            <div class="axis-tabs" role="tablist">
+                <button role="tab" class="axis-tab" data-axis="type" aria-selected="true">نوع الفرق</button>
+                <button role="tab" class="axis-tab" data-axis="surah" aria-selected="false">السورة</button>
+                <button role="tab" class="axis-tab" data-axis="juz" aria-selected="false">الجزء</button>
+            </div>
+            <div class="axis-body" id="axisBody"></div>
+        </nav>
+
+        <!-- المواضع لما اختير، أو نتائج البحث -->
+        <section class="list" aria-label="المواضع">
+            <header class="list-head">
+                <button class="back-btn" type="button" data-back="browse">→ التصفح</button>
+                <h2 id="listTitle"></h2>
+                <p id="listMeta"></p>
+            </header>
+            <div class="list-intro" id="listIntro"></div>
+            <ol class="list-items" id="listItems"></ol>
+        </section>
+
+        <!-- مسرح الموضع: الشجرة والتدبر -->
+        <article class="stage" id="stage"></article>
+    </main>
+
+    <div class="loading" id="loading">جارٍ تحميل المواضع…</div>
+
+    <script src="js/data.js"></script>
+    <script src="js/fork.js"></script>
+    <script src="js/browse.js"></script>
+    <script src="js/stage.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/mushaf-search.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

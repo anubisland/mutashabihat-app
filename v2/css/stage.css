@@ -1,0 +1,119 @@
+/* مسرح الموضع: شجرة التفرّع، وبجانبها التدبر */
+
+.stage { padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 4rem; }
+.stage-head .chips { margin-bottom: 0.3rem; }
+.stage-title { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 500; line-height: 1.7; max-width: 60rem; }
+
+.stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr);
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    align-items: start;
+}
+@media (max-width: 1500px) { .stage-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ألوان الفروع: لون هادئ لكل فرع، يتكرر في التدبر */
+.hue-0 { --hue: var(--teal);   --hue-soft: var(--teal-soft); }
+.hue-1 { --hue: var(--gold);   --hue-soft: var(--gold-soft); }
+.hue-2 { --hue: var(--indigo); --hue-soft: var(--indigo-soft); }
+.hue-3 { --hue: var(--rose);   --hue-soft: var(--rose-soft); }
+
+/* ── الشجرة: الجذع ← الفروع ← تتمة الجذع ── */
+.fork {
+    display: grid;
+    grid-template-columns: auto minmax(0, max-content) auto;
+    align-items: center;
+    gap: 0 1.25rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-family: var(--font-quran);
+}
+.trunk { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.7rem); line-height: 2; color: var(--ink-soft); }
+.trunk.before { text-align: end; }
+.branches {
+    display: grid;
+    gap: 0.6rem;
+    position: relative;
+    padding-inline: 1.25rem;
+    border-inline: 2px solid var(--line); /* the fork's two vertical rails */
+}
+.fork.single .branches { border-inline: 0; padding-inline: 0; }
+.branch {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.9rem;
+    text-align: start;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--hue-soft);
+    padding: 0.35rem 0.9rem;
+}
+.branch::before, .branch::after { /* short connectors from the rails */
+    content: ''; position: absolute; top: 50%; width: 1.25rem; height: 2px; background: var(--hue);
+}
+.branch::before { inset-inline-start: -1.27rem; }
+.branch::after { inset-inline-end: -1.27rem; }
+.fork.single .branch::before, .fork.single .branch::after { display: none; }
+.branch[aria-pressed="true"] { border-color: var(--hue); }
+.branch-words { font-size: clamp(1.45rem, 1.1rem + 1vw, 1.95rem); line-height: 1.9; color: var(--hue); }
+.branch-words .diff-token { background: none; color: inherit; padding: 0; }
+.branch-refs { font-family: var(--font-ui); font-size: 0.82rem; color: var(--ink-soft); }
+.alone { font-style: normal; color: var(--hue); font-weight: 600; margin-inline-start: 0.35rem; }
+.absent { font-family: var(--font-ui); font-size: 0.9rem; color: var(--ink-soft); border: 1px dashed var(--hue); border-radius: 999px; padding: 0.1rem 0.7rem; }
+.blank { display: inline-block; min-width: 5rem; border-bottom: 2px dashed var(--hue); text-align: center; }
+.branch.right { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+.branch.wrong { border-color: var(--rose); box-shadow: 0 0 0 3px var(--rose-soft); }
+.branch.static { cursor: default; }
+
+@media (max-width: 760px) { /* the fork turns vertical */
+    .fork { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding: 1rem; }
+    .trunk.before { text-align: start; }
+    .branches { border-inline: 0; border-inline-start: 2px solid var(--line); padding-inline: 1rem 0; }
+    .branch::after { display: none; }
+    .branch::before { inset-inline-start: -1.02rem; width: 1rem; }
+}
+
+.dabit { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: var(--radius); background: var(--gold-soft); line-height: 1.9; }
+.dabit b { color: var(--gold); font-weight: 600; margin-inline-end: 0.4rem; }
+.tree-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.pill { border: 1px solid var(--teal); background: var(--teal); color: var(--surface); border-radius: 999px; padding: 0.4rem 1.1rem; }
+.pill.ghost { background: none; color: var(--teal); }
+.quiz-ask, .quiz-result { margin: 1rem 0 0.5rem; font-size: 1.05rem; }
+.full-verse { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.full-ref { color: var(--ink-soft); font-size: 0.82rem; }
+.full-verse p { margin: 0.2rem 0 0; font-family: var(--font-quran); font-size: 1.4rem; line-height: 2.1; }
+.full-verse .diff-token { color: var(--gold); background: var(--gold-soft); border-radius: 4px; padding: 0 0.15em; }
+
+/* ── التدبر: «لماذا جاء هنا بهذا اللفظ؟» ── */
+.why-pane {
+    position: sticky; top: 0;
+    padding: 1.25rem;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+@media (max-width: 1500px) { .why-pane { position: static; } }
+.why-title { margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: 600; color: var(--teal); }
+.why-verse { border-inline-start: 3px solid var(--hue); padding-inline-start: 0.9rem; margin-bottom: 1rem; }
+.why-ref { font-size: 0.82rem; color: var(--ink-soft); }
+.why-text { margin: 0.2rem 0; font-family: var(--font-quran); font-size: 1.3rem; line-height: 2.1; }
+.why-text .diff-token { color: var(--hue); background: var(--hue-soft); border-radius: 4px; padding: 0 0.15em; }
+.why-note { margin: 0.25rem 0 0; line-height: 1.9; }
+.why-block { border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 0.8rem; }
+.why-block h3 { margin: 0 0 0.25rem; font-size: 0.92rem; font-weight: 600; }
+.why-block p { margin: 0; line-height: 2; color: var(--ink); }
+.badge { font-size: 0.7rem; font-weight: 500; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--gold-soft); color: var(--gold); margin-inline-start: 0.3rem; }
+
+/* نتائج البحث في المصحف */
+.list-intro { padding: 0 0.75rem; }
+.search-sum { color: var(--ink-soft); font-size: 0.85rem; margin: 0 0.25rem 0.5rem; }
+.search-empty { color: var(--ink-soft); padding: 0.5rem; }
+.search-fork { grid-template-columns: minmax(0, 1fr); padding: 0.75rem; }
+.search-fork .branches { border-inline: 0; padding: 0; }
+.search-fork .branch::before, .search-fork .branch::after { display: none; }
+.search-fork .branch-words { font-size: 1.3rem; }
+.list-sub { margin: 1rem 0.25rem 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }

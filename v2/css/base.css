@@ -1,0 +1,139 @@
+/* معراج الإتقان v2 — الأساس: الألوان والخط والهيكل العام.
+   ألوان هادئة: ورق فاتح مائل للخضرة، حبر أخضر مزرق عميق، وذهب المصحف
+   للفروق وحدها. ثلاثة مقاسات: كمبيوتر (ثلاثة أعمدة)، تابلت (عمودان)،
+   هاتف (عمود واحد ينتقل بين المراحل). */
+:root {
+    --paper: #F2F4F1;
+    --surface: #FFFFFF;
+    --surface-2: #E9EDE8;
+    --ink: #1E2B2E;
+    --ink-soft: #5B6B6D;
+    --line: #D5DCD6;
+    --teal: #2F6265;
+    --teal-soft: #DCE9E7;
+    --gold: #B08A3E;
+    --gold-soft: #F4EAD3;
+    --rose-soft: #F3E1DF;
+    --rose: #9A4F48;
+    --indigo-soft: #E2E5F2;
+    --indigo: #4A5592;
+
+    --font-ui: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif;
+    --font-quran: 'Amiri Quran', 'Amiri', serif;
+    --radius-sm: 6px;
+    --radius: 10px;
+}
+
+:root[data-theme="dark"] {
+    --paper: #151C1D;
+    --surface: #1C2526;
+    --surface-2: #243032;
+    --ink: #E6ECEA;
+    --ink-soft: #9DAEAD;
+    --line: #2F3D3F;
+    --teal: #7FB6B4;
+    --teal-soft: #22393A;
+    --gold: #D9B970;
+    --gold-soft: #3A3322;
+    --rose-soft: #3A2826;
+    --rose: #E2A49C;
+    --indigo-soft: #262B44;
+    --indigo: #A9B1E6;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ── الشريط العلوي ── */
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+.brand-name { font-weight: 600; font-size: 1.1rem; }
+.brand-sub { color: var(--ink-soft); font-size: 0.85rem; padding-inline-start: 0.6rem; border-inline-start: 1px solid var(--line); }
+.search { flex: 1; max-width: 32rem; margin-inline-start: auto; }
+.search input {
+    width: 100%;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+}
+.icon-btn {
+    width: 2.4rem; height: 2.4rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    font-size: 1.1rem;
+}
+.back-btn { display: none; }
+
+/* ── كمبيوتر: مداخل | قائمة | مسرح ── */
+.layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 290px 340px minmax(0, 1fr);
+    grid-template-areas: "browse list stage";
+}
+.layout > * { min-height: 0; overflow-y: auto; }
+.browse { grid-area: browse; border-inline-end: 1px solid var(--line); background: var(--surface); }
+.list { grid-area: list; border-inline-end: 1px solid var(--line); }
+.stage { grid-area: stage; }
+
+.loading {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper);
+    color: var(--teal);
+    font-size: 1.1rem;
+    z-index: 10;
+}
+.loading[hidden] { display: none; }
+
+/* ── تابلت: عمودان؛ المداخل فوق القائمة، والمسرح بجانبهما ── */
+@media (max-width: 1280px) and (min-width: 901px) {
+    .layout {
+        grid-template-columns: 330px minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        grid-template-areas: "browse stage" "list stage";
+    }
+    .browse { max-height: 42vh; border-bottom: 1px solid var(--line); }
+    .stage { grid-row: 1 / span 2; }
+}
+
+/* ── هاتف: عمود واحد ينتقل بين المراحل (مداخل ← قائمة ← موضع) ── */
+@media (max-width: 900px) {
+    .brand-sub, .search { display: none; }
+    body[data-view="browse"] .search { display: block; }
+    .topbar { padding: 0.6rem 1rem; gap: 0.75rem; }
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main"; }
+    .layout > * { grid-area: main; display: none; border: 0; }
+    body[data-view="browse"] .browse,
+    body[data-view="list"] .list,
+    body[data-view="stage"] .stage { display: block; }
+    .back-btn {
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        border: 0; background: none; color: var(--teal); padding: 0; margin-bottom: 0.5rem;
+    }
+}
