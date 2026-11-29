@@ -43,6 +43,16 @@ const VERSE_FIXES = [
   { id: 'sajdah_14', i: 2, set: { keyPhrase: 'مِنكَ وَمِمَّن تَبِعَكَ مِنْهُمْ أَجْمَعِينَ' } },
   // الأعراف 123: «قَالَ فِرْعَوْنُ ءَامَنتُم بِهِۦ» — the word «فِرْعَوْنُ» was dropped
   { id: 'shuara_17', i: 1, html: { find: 'قَالَ ءَامَنتُم', replace: 'قَالَ فِرْعَوْنُ ءَامَنتُم' } },
+  // keyPhrases that still quoted the pre-correction wording
+  { id: 'saba_36', i: 2, set: { keyPhrase: 'وَإِنَّا لَفِى شَكٍّۢ مِّمَّا تَدْعُونَنَآ إِلَيْهِ مُرِيبٍۢ' } },
+  { id: 'hajj_26', i: 2, set: { keyPhrase: 'كَيْفَ كَانَ عَٰقِبَةُ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ كَانُوٓا۟ أَشَدَّ مِنْهُمْ قُوَّةًۭ' } },
+  { id: 'tur_13', i: 1, set: { keyPhrase: 'وَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍۢ يَتَسَآءَلُونَ' } },
+  { id: 'rum_06', i: 2, set: { keyPhrase: 'وَمَا كَانَ ٱللَّهُ لِيَظْلِمَهُمْ' } },
+  { id: 'nahl_40', i: 1, set: { keyPhrase: 'وَمَآ أُهِلَّ لِغَيْرِ ٱللَّهِ بِهِۦ' } },
+  { id: 'yunus_13', i: 1, set: { keyPhrase: 'وَلَوْلَا كَلِمَةٌۭ سَبَقَتْ مِن رَّبِّكَ لَقُضِىَ بَيْنَهُمْ' } },
+  // editorial notes written inside the verse text move to contextNote
+  { id: 'bq_05', i: 0, moveNote: true },
+  { id: 'bq_05', i: 1, moveNote: true },
   // the excerpt runs into the next ayah
   { id: 'haqqah_04', i: 1, set: { ayah: '7 - 8' } },
   // keyPhrase/contextNote/title of araf_09 are about طه 55, which is the known
@@ -92,6 +102,14 @@ function main() {
   for (const f of VERSE_FIXES) {
     const v = find(f.id).verses[f.i];
     Object.assign(v, f.set || {});
+    if (f.moveNote) {
+      const note = ((v.html || v.textHtml || '').match(/\s*\[([^\]]*)\]/) || [])[1];
+      if (!note) throw new Error(`${f.id}#${f.i}: no bracket note`);
+      for (const k of ['html', 'textHtml', 'text']) if (typeof v[k] === 'string') {
+        v[k] = v[k].replace(/\s*\[[^\]]*\]/, '').replace(/<span[^>]*>\s*<\/span>/g, '').trimEnd();
+      }
+      v.contextNote = [v.contextNote, note.trim()].filter(Boolean).join(' — ');
+    }
     if (f.html) for (const k of ['html', 'textHtml', 'text']) {
       if (typeof v[k] !== 'string') continue;
       if (!v[k].includes(f.html.find)) throw new Error(`${f.id}#${f.i}.${k}: not found: ${f.html.find}`);

@@ -7,6 +7,8 @@ const root = path.join(__dirname, '..');
 const regen = JSON.parse(fs.readFileSync(path.join(__dirname, 'regen-report.json'), 'utf8'));
 const rasm = JSON.parse(fs.readFileSync(path.join(__dirname, 'fix-rasm-report.json'), 'utf8'));
 const by = st => regen.filter(l => l.status === st);
+const handFixed = new Set(require('./manual-verses').VERSES.map(([id, i]) => `${id}#${i}`));
+const pending = [...by('needs-review'), ...by('unresolved')].filter(l => !handFixed.has(l.id));
 
 function mushaf(ref) {
   const [name, a] = ref.split(/:(?=[^:]*$)/);
@@ -30,7 +32,8 @@ let md = `# مراجعة النص القرآني في التطبيق
 | آيات أُعيد بناؤها من المصحف بحدود المقتطف نفسه | ${by('rebuilt').length + by('spelling').length} |
 | **أخطاء لفظية حقيقية صُحِّحت** (القائمة أدناه) | ${by('correction').length} |
 | **آيات كانت تحت سورة/رقم خاطئ ونُقلت لموضعها الصحيح** | ${by('moved').length} |
-| ⚠️ تحتاج قراراً (لم تُغيَّر) | ${by('needs-review').length + by('unresolved').length} |
+| صُحِّحت يدوياً بعد مراجعة المالك (tools/manual-verses.js) | ${handFixed.size} |
+| ⚠️ ما زالت تحتاج قراراً | ${pending.length} |
 
 ## أ. الأخطاء اللفظية التي صُحِّحت
 | المجموعة | الموضع | كان في التطبيق | في المصحف |
@@ -42,9 +45,9 @@ ${by('correction').map(l => `| \`${l.id}\` | ${l.after} | ${l.removed.join(' ')}
 |---|---|---|
 ${by('moved').map(l => `| \`${l.id}\` | ${l.before} | ${l.after} |`).join('\n')}
 
-## ج. تحتاج قراراً — لم تُغيَّر
-`;
-for (const l of [...by('needs-review'), ...by('unresolved')]) {
+## ج. تحتاج قراراً
+${pending.length ? '' : '\nلا شيء: كل المواضع صُحِّحت. انظر tools/manual-verses.js لكل موضع ونطاقه وسبب تصحيحه.\n'}`;
+for (const l of pending) {
   md += `\n### \`${l.id}\` — ${l.before}\n- **في التطبيق:** ${(l.text || '').replace(/\s+/g, ' ').trim() || '(انظر التطبيق)'}\n`;
   if (l.removed && l.removed.length) md += `- **كلمات في التطبيق لا توجد في الموضع:** ${l.removed.join(' ')}\n`;
   md += `- **في المصحف (${l.before}):** ${mushaf(l.before)}\n`;
