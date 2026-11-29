@@ -58,7 +58,7 @@ const Stage = {
             <h2 class="why-title">لماذا جاء هنا بهذا اللفظ؟</h2>
             ${branchNotes}
             ${c.rule ? `<section class="why-block"><h3>الربط بين المواضع</h3><p>${c.rule}</p></section>` : ''}
-            ${c.alBurhan ? `<section class="why-block"><h3>التوجيه <span class="badge">مقترح، لم يُراجَع</span></h3><p>${c.alBurhan}</p></section>` : ''}
+            ${c.alBurhan ? `<section class="why-block unreviewed"><h3>التوجيه <span class="badge">مقترح، لم يُراجَع</span></h3><p>${c.alBurhan}</p></section>` : ''}
             ${tadabbur.map(t => `<section class="why-block"><h3>${t.h || 'تدبّر'}</h3><p>${t.d}</p></section>`).join('')}`;
     },
 

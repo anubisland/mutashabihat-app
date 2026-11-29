@@ -117,3 +117,10 @@
 .search-fork .branch::before, .search-fork .branch::after { display: none; }
 .search-fork .branch-words { font-size: 1.3rem; }
 .list-sub { margin: 1rem 0.25rem 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+
+/* الإعدادات: حجم خط الآيات، ووضع المراجعة السريعة، وإخفاء ما لم يُراجَع */
+:root[data-size="sm"] :is(.fork, .why-text, .full-verse p) { zoom: 0.85; }
+:root[data-size="lg"] :is(.fork, .why-text, .full-verse p) { zoom: 1.2; }
+:root[data-mode="quick"] .why-pane { display: none; }
+:root[data-mode="quick"] .stage-grid { grid-template-columns: minmax(0, 1fr); }
+:root[data-unreviewed="hide"] .unreviewed { display: none; }

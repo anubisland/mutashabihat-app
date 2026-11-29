@@ -1,13 +1,6 @@
 // التشغيل وربط الأحداث: التصفح، البحث أثناء الكتابة، الشجرة، والهاتف.
 
-const THEME_KEY = 'mutashabihat.v2.theme';
-
 function setView(view) { document.body.dataset.view = view; }
-
-function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* private mode */ }
-}
 
 function openCluster(id) {
     const c = Data.byId.get(id);
@@ -48,21 +41,8 @@ document.addEventListener('click', e => {
 });
 
 document.getElementById('search').addEventListener('input', e => onSearch(e.target.value));
-const settingsBtn = document.getElementById('settingsBtn');
-const settingsMenu = document.getElementById('settingsMenu');
-function toggleSettings(open) {
-    settingsMenu.hidden = !open;
-    settingsBtn.setAttribute('aria-expanded', String(open));
-}
-settingsBtn.addEventListener('click', e => { e.stopPropagation(); toggleSettings(settingsMenu.hidden); });
-document.addEventListener('click', e => { if (!e.target.closest('.settings')) toggleSettings(false); });
-document.getElementById('themeToggle').addEventListener('click', () => {
-    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-    toggleSettings(false);
-});
 
 (async function init() {
-    try { applyTheme(localStorage.getItem(THEME_KEY) || 'light'); } catch (e) { applyTheme('light'); }
     setView('browse');
     try {
         await Data.load();

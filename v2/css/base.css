@@ -93,8 +93,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
     min-width: 11rem; padding: 0.35rem; border-radius: 12px;
     background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
-.settings-menu button { width: 100%; text-align: start; padding: 0.5rem 0.7rem; border: 0; border-radius: 8px; background: none; color: var(--ink); }
-.settings-menu button:hover { background: var(--surface-2); }
+.settings-menu { min-width: 16rem; padding: 0.6rem 0.8rem 0.8rem; }
+.set-label { margin: 0.6rem 0 0.3rem; font-size: 0.8rem; color: var(--ink-soft); }
+.set-hint { margin: 0.3rem 0 0; font-size: 0.75rem; line-height: 1.6; color: var(--ink-soft); }
+.seg { display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: var(--surface-2); }
+.seg button { flex: 1; padding: 0.35rem 0.4rem; border: 0; border-radius: 8px; background: none; color: var(--ink); font-size: 0.85rem; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--teal); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 .search { display: block; padding: 0.9rem 1.25rem 0.4rem; }
 .search input {
     width: 100%;
