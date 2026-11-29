@@ -4,10 +4,9 @@
 // ayah range; anything else is left untouched and reported for manual review.
 const fs = require('fs');
 const path = require('path');
+const store = require('./data-store');
 const { wordKey, normName, surahByName, ayah, parseRange } = require('./quran-text');
 
-const HTML = path.join(__dirname, '..', 'index.html');
-const START = 'const surahsData = ';
 const SEP = /(<[^>]+>|\s+|\.\.\.|…|\*|[()«»\[\]])/;
 const MAX_GAP = 2; // mushaf words that may be skipped between two app words (marks are not words)
 
@@ -68,10 +67,7 @@ function rewrite(html, words) {
 }
 
 function main() {
-  const src = fs.readFileSync(HTML, 'utf8');
-  const a = src.indexOf(START) + START.length;
-  const b = src.indexOf('\n};', a) + 2;
-  const data = JSON.parse(src.slice(a, b));
+  const data = store.load();
   const stats = { changedVerses: 0, unchanged: 0, relabelled: [], failed: [] };
 
   for (const key in data) for (const c of data[key].clusters) (c.verses || []).forEach((v, i) => {
@@ -98,7 +94,7 @@ function main() {
     changed ? stats.changedVerses++ : stats.unchanged++;
   });
 
-  fs.writeFileSync(HTML, src.slice(0, a) + JSON.stringify(data, null, 4).replace(/\n/g, '\r\n') + src.slice(b));
+  store.save(data);
   fs.writeFileSync(path.join(__dirname, 'fix-rasm-report.json'), JSON.stringify(stats, null, 1));
   console.log({ changedVerses: stats.changedVerses, unchanged: stats.unchanged, relabelled: stats.relabelled.length, failed: stats.failed.length });
 }

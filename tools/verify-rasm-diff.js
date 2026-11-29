@@ -1,20 +1,17 @@
 // Independent check of fix-rasm.js output against a previous index.html:
 // every changed verse field must keep the same consonants and the same
 // و/ف/ب/ك word prefixes, and no non-verse field may change.
-// Usage: node tools/verify-rasm-diff.js <old-index.html>
+// Usage: node tools/verify-rasm-diff.js <old index.html or surahs.json>
 const fs = require('fs');
 const { letters } = require('./quran-text');
 
-const load = f => {
-  const h = fs.readFileSync(f, 'utf8');
-  const a = h.indexOf('const surahsData = ') + 19;
-  return JSON.parse(h.slice(a, h.indexOf('\n};', a) + 2));
-};
+const store = require('./data-store');
+const load = f => store.load(f);
 const plain = s => s.replace(/<[^>]+>/g, ' ');
 const cons = s => letters(plain(s).replace(/\u06E7/g, 'ي')).replace(/[اٱأإآءؤئىيوةه]/g, '').replace(/ل+/g, 'ل');
 const prefixes = s => plain(s).split(/\s+/).map(w => letters(w)[0]).filter(c => c && 'وفبك'.includes(c)).join('');
 
-const O = load(process.argv[2]), N = load('index.html');
+const O = load(process.argv[2]), N = load();
 const res = { verseFields: 0, labels: 0, otherFields: [], bad: [] };
 (function walk(a, b, p) {
   if (a && typeof a === 'object') { for (const k in a) walk(a[k], b && b[k], `${p}.${k}`); return; }

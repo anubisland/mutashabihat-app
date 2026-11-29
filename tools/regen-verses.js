@@ -5,11 +5,10 @@
 // Every word that differs from what the app had is logged for human review.
 const fs = require('fs');
 const path = require('path');
+const store = require('./data-store');
 const { Q, wordKey, normName, surahByName, parseRange } = require('./quran-text');
 const { windowWords, alignSegments, locate } = require('./align');
 
-const HTML = path.join(__dirname, '..', 'index.html');
-const START = 'const surahsData = ';
 const MIN_RATIO = 0.6;
 
 // Splits highlighted HTML into words: { w, cls, seg } (seg = ellipsis segment).
@@ -145,10 +144,7 @@ function applyMeta(v, s, from) {
 function main() {
   const failed = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'fix-rasm-report.json'), 'utf8')).failed
     .map(f => f.split(' ')[0]));
-  const src = fs.readFileSync(HTML, 'utf8');
-  const a = src.indexOf(START) + START.length;
-  const b = src.indexOf('\n};', a) + 2;
-  const data = JSON.parse(src.slice(a, b));
+  const data = store.load();
   loadLabels(data);
   const log = [];
 
@@ -170,7 +166,7 @@ function main() {
     log.push({ id, before, after: `${v.surahName || v.surah}:${v.ayah}`, status: r.status, removed: r.removed, added: r.added, notes: r.notes });
   });
 
-  fs.writeFileSync(HTML, src.slice(0, a) + JSON.stringify(data, null, 4).replace(/\n/g, '\r\n') + src.slice(b));
+  store.save(data);
   fs.writeFileSync(path.join(__dirname, 'regen-report.json'), JSON.stringify(log, null, 1));
   const count = st => log.filter(l => l.status === st).length;
   console.log(Object.fromEntries(['rebuilt', 'spelling', 'correction', 'moved', 'needs-review', 'unresolved']

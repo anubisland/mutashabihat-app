@@ -7,10 +7,9 @@
 // phrase is missing, so a wrong quote cannot slip in.
 const fs = require('fs');
 const path = require('path');
+const store = require('./data-store');
 const { rangeWords, markPhrase, render } = require('./manual-verses');
 
-const HTML = path.join(__dirname, '..', 'index.html');
-const START = 'const surahsData = ';
 const PROPOSED = 'توجيه مقترح (لم يُراجَع بعد على كتب التوجيه): ';
 const CLS = ['diff-token token-cyan', 'diff-token token-amber', 'diff-token token-emerald', 'diff-token token-rose'];
 
@@ -185,10 +184,7 @@ function apply(c, spec) {
 }
 
 function main() {
-  const src = fs.readFileSync(HTML, 'utf8');
-  const a = src.indexOf(START) + START.length;
-  const b = src.indexOf('\n};', a) + 2;
-  const data = JSON.parse(src.slice(a, b));
+  const data = store.load();
   const clusters = Object.values(data).flatMap(s => s.clusters);
   for (const id in CLUSTERS) {
     const c = clusters.find(x => x.id === id);
@@ -196,7 +192,7 @@ function main() {
     apply(c, CLUSTERS[id]);
   }
   for (const k in data) data[k].totalClusters = data[k].clusters.length;
-  fs.writeFileSync(HTML, src.slice(0, a) + JSON.stringify(data, null, 4).replace(/\n/g, '\r\n') + src.slice(b));
+  store.save(data);
   console.log(`rewrote ${Object.keys(CLUSTERS).length} clusters`);
 }
 

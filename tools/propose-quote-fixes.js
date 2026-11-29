@@ -8,12 +8,11 @@
 // Writes tools/quote-fixes.json for review; apply-quote-fixes.js applies it.
 const fs = require('fs');
 const path = require('path');
+const store = require('./data-store');
 const { Q, wordKey, normName, surahByName } = require('./quran-text');
 
 const report = JSON.parse(fs.readFileSync(path.join(__dirname, 'quotes-report.json'), 'utf8'));
-const src = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const a = src.indexOf('const surahsData = ') + 19;
-const data = JSON.parse(src.slice(a, src.indexOf('\n};', a) + 2));
+const data = store.load();
 const clusters = new Map(Object.values(data).flatMap(s => s.clusters).map(c => [c.id, c]));
 
 function similarity(x, y) {

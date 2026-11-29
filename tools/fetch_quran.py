@@ -6,7 +6,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-cache_file = r"C:\Users\melwa\.gemini\antigravity\scratch\mutashabihat-app\quran_cache.json"
+cache_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "quran_cache.json")
 surahs_to_fetch = [22, 4, 31, 23, 40, 41, 6, 10, 25, 85, 11, 2, 5, 16, 24, 14, 44, 32, 35, 18, 76, 48, 8, 30, 47, 29, 70, 7, 26, 67, 34, 58, 39, 3]
 
 cache = {}

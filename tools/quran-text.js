@@ -1,4 +1,4 @@
-// Canonical Quran text helpers. Source: quran_cache.json, fetched by fetch_quran.py
+// Canonical Quran text helpers. Source: quran_cache.json, fetched by tools/fetch_quran.py
 // from api.alquran.cloud edition "quran-uthmani" (Tanzil Uthmani text, Hafs 'an 'Asim).
 const fs = require('fs');
 const path = require('path');

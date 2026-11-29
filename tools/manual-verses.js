@@ -4,10 +4,9 @@
 // is not found in that range stops the script, so nothing is guessed.
 const fs = require('fs');
 const path = require('path');
+const store = require('./data-store');
 const { ayah, wordKey } = require('./quran-text');
 
-const HTML = path.join(__dirname, '..', 'index.html');
-const START = 'const surahsData = ';
 
 // [cluster id, verse index, surah, from, to, highlights…]  — note says why.
 const VERSES = [
@@ -103,10 +102,7 @@ function render(words, cls) {
 }
 
 function main() {
-  const src = fs.readFileSync(HTML, 'utf8');
-  const a = src.indexOf(START) + START.length;
-  const b = src.indexOf('\n};', a) + 2;
-  const data = JSON.parse(src.slice(a, b));
+  const data = store.load();
   const clusters = Object.values(data).flatMap(s => s.clusters);
 
   for (const [id, i, s, from, to, ...phrases] of VERSES) {
@@ -123,7 +119,7 @@ function main() {
     if (Array.isArray(v.tokens)) v.tokens = [...html.matchAll(/<span[^>]*>(.*?)<\/span>/g)].map(m => m[1]);
   }
 
-  fs.writeFileSync(HTML, src.slice(0, a) + JSON.stringify(data, null, 4).replace(/\n/g, '\r\n') + src.slice(b));
+  store.save(data);
   console.log(`rebuilt ${VERSES.length} verses`);
 }
 

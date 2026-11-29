@@ -5,10 +5,9 @@
 // cannot misquote.
 const fs = require('fs');
 const path = require('path');
+const store = require('./data-store');
 const { quotesIn, keysOf, occurs } = require('./check-quotes');
 
-const HTML = path.join(__dirname, '..', 'index.html');
-const START = 'const surahsData = ';
 
 const exact = text => quotesIn(text).every(q => {
   const segs = q.split(/\.\.\.|…/).map(keysOf).filter(s => s.length);
@@ -53,10 +52,7 @@ function proseDabit(c) {
 }
 
 function main() {
-  const src = fs.readFileSync(HTML, 'utf8');
-  const a = src.indexOf(START) + START.length;
-  const b = src.indexOf('\n};', a) + 2;
-  const data = JSON.parse(src.slice(a, b));
+  const data = store.load();
   const log = [];
   for (const key in data) for (const c of data[key].clusters) {
     const badDabit = c.dabit && !exact(c.dabit);
@@ -71,7 +67,7 @@ function main() {
     c.rhyme = '';
     log.push({ id: c.id, before, after: { dabit: c.dabit, rhyme: c.rhyme } });
   }
-  fs.writeFileSync(HTML, src.slice(0, a) + JSON.stringify(data, null, 4).replace(/\n/g, '\r\n') + src.slice(b));
+  store.save(data);
   fs.writeFileSync(path.join(__dirname, 'mnemonics-report.json'), JSON.stringify(log, null, 1));
   console.log({ rebuilt: log.filter(l => l.after).length, skipped: log.filter(l => l.skipped).length });
 }

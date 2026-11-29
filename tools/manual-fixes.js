@@ -6,10 +6,9 @@
 // script stops — so a stale entry can never silently do nothing.
 const fs = require('fs');
 const path = require('path');
+const store = require('./data-store');
 const { ayah } = require('./quran-text');
 
-const HTML = path.join(__dirname, '..', 'index.html');
-const START = 'const surahsData = ';
 
 const QUOTE_FIXES = [
   // الأعراف 88: «مِن قَرْيَتِنَآ» لا «قَرْيَتِكَ»
@@ -121,14 +120,12 @@ function verseHtml(s, n, highlight, cls) {
 }
 
 function main() {
-  let src = fs.readFileSync(HTML, 'utf8');
+  let json = JSON.stringify(store.load());
   for (const g of GLOBAL_FIXES) {
-    if (!src.includes(g.find)) throw new Error(`global fix not found: ${g.find}`);
-    src = src.split(g.find).join(g.replace);
+    if (!json.includes(g.find)) throw new Error(`global fix not found: ${g.find}`);
+    json = json.split(g.find).join(g.replace);
   }
-  const a = src.indexOf(START) + START.length;
-  const b = src.indexOf('\n};', a) + 2;
-  const data = JSON.parse(src.slice(a, b));
+  const data = JSON.parse(json);
   const clusters = Object.values(data).flatMap(s => s.clusters);
   const find = id => clusters.find(c => c.id === id) || (() => { throw new Error(`no cluster ${id}`); })();
 
@@ -165,7 +162,7 @@ function main() {
       if (Array.isArray(v.tokens)) v.tokens = [f.verse.highlight];
     }
   }
-  fs.writeFileSync(HTML, src.slice(0, a) + JSON.stringify(data, null, 4).replace(/\n/g, '\r\n') + src.slice(b));
+  store.save(data);
   console.log(`applied ${GLOBAL_FIXES.length + QUOTE_FIXES.length + VERSE_FIXES.length} fixes`);
 }
 

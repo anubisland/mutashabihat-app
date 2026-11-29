@@ -7,10 +7,9 @@
 //                of poetry, a grammatical term in brackets)
 const fs = require('fs');
 const path = require('path');
+const store = require('./data-store');
 const { Q, ayah, wordKey } = require('./quran-text');
 
-const HTML = path.join(__dirname, '..', 'index.html');
-const START = 'const surahsData = ';
 const QUOTE = /«([^»]+)»|﴿([^﴾]+)﴾|\{([^}]+)\}|\(([^()]+)\)/g;
 const FIELDS = ['title', 'subtitle', 'rule', 'dabit', 'alBurhan', 'scope'];
 
@@ -109,9 +108,7 @@ function fieldsOf(c) {
 }
 
 function main() {
-  const src = fs.readFileSync(HTML, 'utf8');
-  const a = src.indexOf(START) + START.length;
-  const data = JSON.parse(src.slice(a, src.indexOf('\n};', a) + 2));
+  const data = store.load();
   const res = { found: 0, near: [], notFound: [] };
   for (const key in data) for (const c of data[key].clusters) for (const [field, text] of fieldsOf(c)) {
     for (const q of quotesIn(text)) {

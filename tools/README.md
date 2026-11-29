@@ -2,9 +2,12 @@
 
 المرجع: `quran_cache.json`، وهو نص Tanzil «quran-uthmani» برواية حفص على ترقيم مصحف المدينة.
 
-التشغيل بهذا الترتيب، بدءاً من `index.html` الأصلي:
+البيانات في `data/surahs.json` (تقرؤها الأدوات وتكتبها عبر `tools/data-store.js`).
+لإعادة السلسلة كلها من البيانات الأصلية، بهذا الترتيب:
 
 ```powershell
+git show 207058a:index.html > old.html
+node tools/data-store.js --from-html old.html
 node tools/fix-rasm.js        # يحوّل الرسم الإملائي إلى العثماني كلمةً كلمة، ويصحح نطاق الآية
 node tools/regen-verses.js    # يعيد بناء ما بقي من المصحف، ويصحح الأخطاء اللفظية والإحالات الخاطئة
 node tools/manual-fixes.js    # تصحيحات راجعناها يدوياً، وكل تصحيح يوقف السكربت إن لم يجد موضعه
