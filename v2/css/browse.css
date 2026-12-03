@@ -78,7 +78,18 @@
 }
 .item:hover { border-color: var(--line); }
 .item[aria-current="true"] { border-color: var(--teal); box-shadow: inset 3px 0 0 var(--teal); }
-.item-refs { color: var(--ink-soft); font-size: 0.78rem; }
+.item-top-row { display: flex; align-items: flex-start; gap: 0.45rem; flex-wrap: nowrap; }
+.item-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.55rem; height: 1.4rem; padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold);
+    font-size: 0.74rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+}
+.item[aria-current="true"] .item-num { background: var(--teal); color: var(--surface); }
+.item-refs { color: var(--ink-soft); font-size: 0.79rem; font-weight: 500; line-height: 1.55; }
 .item-title { display: block; font-weight: 500; line-height: 1.6; margin: 0.15rem 0 0.3rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 .chip {

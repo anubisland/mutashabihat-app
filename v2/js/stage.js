@@ -14,11 +14,18 @@ const Stage = {
         const verifiedBadge = c.verifiedByBooks
             ? `<span class="chip verified-chip">✓ موثّق في ${(c.sources || []).length} من أمهات الكتب</span>`
             : '';
+        const posChip = c.surahIndex
+            ? `<span class="chip num-chip">موضع ${c.surahIndex} من ${c.surahTotal}</span>`
+            : '';
+        const ayahsStrip = (c.verses || []).map(v =>
+            `<span class="stage-ayah-tag">${verseSurah(v, c)} <b>﴿${v.ayah}﴾</b>${v.page ? `<small>ص ${v.page}</small>` : ''}</span>`
+        ).join('');
         document.getElementById('stage').innerHTML = `
             <button class="back-btn" type="button" data-back="list">→ المواضع</button>
             <header class="stage-head">
-                <div class="chips">${verifiedBadge}${tags}<span class="chip muted">${LOCATION_NAME[c.location] || ''}</span></div>
+                <div class="chips">${posChip}${verifiedBadge}${tags}<span class="chip muted">${LOCATION_NAME[c.location] || ''}</span></div>
                 <h1 class="stage-title">${c.title}</h1>
+                <div class="stage-ayahs-strip" aria-label="أرقام الآيات المقارنة"><span class="strip-label">الآيات:</span>${ayahsStrip}</div>
             </header>
             <div class="stage-grid">
                 <section class="tree-pane" aria-label="شجرة التفرّع">
@@ -50,8 +57,8 @@ const Stage = {
             const scale = (c.scale || [])[i];
             const note = v.contextNote || (scale && (scale.note || scale.weight)) || '';
             return `<div class="why-verse hue-${this.active % 4}">
-                <div class="why-ref">${verseSurah(v, c)} · آية ${v.ayah}</div>
-                <p class="why-text">${v.html}</p>
+                <div class="why-ref"><span class="ayah-badge-inline">${verseSurah(v, c)} • آية <b>﴿${v.ayah}﴾</b>${v.page ? ` • ص ${v.page}` : ''}</span></div>
+                <p class="why-text">${v.html} <span class="mushaf-ayah-end">﴿${v.ayah}﴾</span></p>
                 ${note ? `<p class="why-note">${note}</p>` : ''}
             </div>`;
         }).join('');
@@ -100,8 +107,8 @@ const Stage = {
         box.hidden = !box.hidden;
         if (!box.hidden && !box.innerHTML) {
             const c = this.current;
-            box.innerHTML = c.verses.map(v => `<div class="full-verse"><span class="full-ref">${verseSurah(v, c)} ${v.ayah} · ص ${v.page || '—'}</span>
-                <p>${v.html}</p></div>`).join('');
+            box.innerHTML = c.verses.map(v => `<div class="full-verse"><span class="full-ref"><span class="ayah-badge-inline">${verseSurah(v, c)} • آية <b>﴿${v.ayah}﴾</b> • صفحة ${v.page || '—'}</span></span>
+                <p>${v.html} <span class="mushaf-ayah-end">﴿${v.ayah}﴾</span></p></div>`).join('');
         }
     },
 };

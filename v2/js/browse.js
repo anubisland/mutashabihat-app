@@ -83,8 +83,11 @@ const Browse = {
         document.getElementById('listTitle').innerHTML = title;
         document.getElementById('listMeta').textContent = list.length ? `${list.length} موضعاً` : (intro ? '' : 'لا مواضع هنا');
         document.getElementById('listIntro').innerHTML = intro;
-        document.getElementById('listItems').innerHTML = list.slice(0, 400).map(c => `<li><button class="item" data-cluster="${c.id}">
-            <span class="item-refs">${refsLine(c)}${c.verifiedByBooks ? ' <span class="badge verified" style="font-size:0.65rem;">✓ موثّق</span>' : ''}</span>
+        document.getElementById('listItems').innerHTML = list.slice(0, 400).map((c, idx) => `<li><button class="item" data-cluster="${c.id}">
+            <div class="item-top-row">
+                <span class="item-num">${idx + 1}</span>
+                <span class="item-refs">${refsLine(c)}${c.verifiedByBooks ? ' <span class="badge verified" style="font-size:0.65rem;">✓ موثّق</span>' : ''}</span>
+            </div>
             <span class="item-title">${c.title}</span>
             <span class="chips">${(c.types || []).filter(t => t !== 'siyaq').map(t => `<span class="chip">${TYPE_NAME[t] || t}</span>`).join('')}</span>
         </button></li>`).join('');

@@ -108,7 +108,10 @@ function buildFork(c) {
 const html = ws => ws.map(w => w.h).join(' ');
 
 function renderFork(c, fork, opts = {}) {
-    const refs = b => b.verses.map(i => `${verseSurah(c.verses[i], c)} ${c.verses[i].ayah}`).join(' · ');
+    const refs = b => b.verses.map(i => {
+        const v = c.verses[i];
+        return `<span class="ayah-pill">${verseSurah(v, c)} <b class="ayah-num">﴿${v.ayah}﴾</b>${v.page ? `<small class="ayah-pg">ص ${v.page}</small>` : ''}</span>`;
+    }).join('');
     const alone = b => (b.verses.length === 1 && fork.total > 2 ? '<em class="alone">وحدها</em>' : '');
     const branch = (b, k) => `
         <button class="branch hue-${k % 4}" type="button" data-branch="${k}" aria-pressed="${opts.active === k}">

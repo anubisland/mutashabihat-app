@@ -2,7 +2,23 @@
 
 .stage { padding: 1.25rem clamp(1rem, 2.5vw, 2.5rem) 4rem; }
 .stage-head .chips { margin-bottom: 0.3rem; }
-.stage-title { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 500; line-height: 1.7; max-width: 60rem; }
+.stage-title { margin: 0 0 0.55rem; font-size: 1.25rem; font-weight: 500; line-height: 1.7; max-width: 60rem; }
+.chip.num-chip { background: var(--gold-soft); color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stage-ayahs-strip {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem;
+    margin: 0 0 1rem;
+}
+.strip-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
+.stage-ayah-tag {
+    display: inline-flex; align-items: baseline; gap: 0.3rem;
+    padding: 0.16rem 0.65rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.82rem; font-weight: 600; color: var(--ink);
+}
+.stage-ayah-tag b { color: var(--teal); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stage-ayah-tag small { color: var(--ink-soft); font-size: 0.72rem; font-weight: 500; }
 
 .stage-grid {
     display: grid;
@@ -61,7 +77,38 @@
 .branch[aria-pressed="true"] { border-color: var(--hue); }
 .branch-words { font-size: clamp(1.45rem, 1.1rem + 1vw, 1.95rem); line-height: 1.9; color: var(--hue); }
 .branch-words .diff-token { background: none; color: inherit; padding: 0; }
-.branch-refs { font-family: var(--font-ui); font-size: 0.82rem; color: var(--ink-soft); }
+.branch-refs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-family: var(--font-ui); font-size: 0.84rem; color: var(--ink); }
+.ayah-pill {
+    display: inline-flex; align-items: baseline; gap: 0.25rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.5;
+}
+.ayah-pill .ayah-num { color: var(--hue); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ayah-pill .ayah-pg { color: var(--ink-soft); font-size: 0.72rem; font-weight: 500; margin-inline-start: 0.15rem; }
+.ayah-badge-inline {
+    display: inline-flex; align-items: baseline; gap: 0.25rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.82rem; font-weight: 600;
+}
+.ayah-badge-inline b { color: var(--teal); font-weight: 700; }
+.mushaf-ayah-end {
+    display: inline-block;
+    color: var(--gold);
+    font-family: var(--font-quran);
+    font-size: 0.92em;
+    font-weight: 600;
+    margin-inline-start: 0.25rem;
+    white-space: nowrap;
+}
 .alone { font-style: normal; color: var(--hue); font-weight: 600; margin-inline-start: 0.35rem; }
 .absent { font-family: var(--font-ui); font-size: 0.9rem; color: var(--ink-soft); border: 1px dashed var(--hue); border-radius: 999px; padding: 0.1rem 0.7rem; }
 .blank { display: inline-block; min-width: 5rem; border-bottom: 2px dashed var(--hue); text-align: center; }
@@ -106,7 +153,7 @@
 .why-block { border-top: 1px solid var(--line); padding-top: 0.8rem; margin-top: 0.8rem; }
 .why-block h3 { margin: 0 0 0.25rem; font-size: 0.92rem; font-weight: 600; }
 .why-block p { margin: 0; line-height: 2; color: var(--ink); }
-.badge { font-size: 0.7rem; font-weight: 500; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--gold-soft); color: var(--gold); margin-inline-start: 0.3rem; }
+.badge { font-size: 0.7rem; font-weight: 500; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--gold-soft); color: var(--gold); margin-inline-start: 0.3rem; white-space: nowrap; display: inline-block; }
 .badge.ok { background: var(--teal-soft); color: var(--teal); }
 .badge.verified { background: #0f5a45; color: #f3ebd3; font-weight: 600; }
 :root[data-theme="dark"] .badge.verified { background: #1c7c5e; color: #f5f2e8; }

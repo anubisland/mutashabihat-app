@@ -19,7 +19,7 @@ const TYPES = [
     ['siyaq', 'قيد التنقية (تشابه معنوي)', 'مواضع في سائر السور قيد المراجعة والمطابقة على الكتب الثلاثة.', 'pending'],
 ];
 const TYPE_NAME = Object.fromEntries(TYPES.map(([k, n]) => [k, n]));
-const LOCATION_NAME = { intra: 'داخل السورة', pair: 'بين سورتين', multi: 'بين عدة سور' };
+const LOCATION_NAME = { intra: 'داخل السورة', same: 'داخل السورة', pair: 'بين سورتين', multi: 'بين عدة سور' };
 
 const Data = {
     surahs: [],   // [{ key, name, clusters }]
@@ -32,7 +32,13 @@ const Data = {
         const raw = await res.json();
         for (const [key, s] of Object.entries(raw)) {
             const name = s.name.replace(/^سورة\s*/, '');
-            const list = (s.clusters || []).map(c => Object.assign(c, { surahKey: key, surahName: name }));
+            const rawList = s.clusters || [];
+            const list = rawList.map((c, idx) => Object.assign(c, {
+                surahKey: key,
+                surahName: name,
+                surahIndex: idx + 1,
+                surahTotal: rawList.length
+            }));
             this.surahs.push({ key, name, clusters: list });
             for (const c of list) { this.clusters.push(c); this.byId.set(c.id, c); }
         }
@@ -62,7 +68,7 @@ function verseSurah(v, c) {
 }
 
 function refsLine(c) {
-    return (c.verses || []).map(v => `${verseSurah(v, c)} ${v.ayah}`).join('، ');
+    return (c.verses || []).map(v => `${verseSurah(v, c)} ﴿${v.ayah}﴾`).join(' · ');
 }
 
 // الكلمات الملوّنة في آية (من نص المصحف نفسه)

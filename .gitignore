@@ -16,4 +16,5 @@ inject_*.js
 
 # Downloaded raw book page caches (kept local)
 tools/books/baqarah/
+tools/books/long_surahs/
 tools/books/*_meta.json
