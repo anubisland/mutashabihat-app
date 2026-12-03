@@ -124,6 +124,7 @@ function applyPlaceFixes(entries) {
     const hits = entries.filter(e => e.book === f.book && start(e.text).startsWith(start(f.starts)));
     if (hits.length !== 1) throw new Error(`place fix for ${f.book} «${f.starts}» matched ${hits.length} entries`);
     const [e] = hits;
+    if (f.hide) e.hidden = f.reason; // the owner's decision: left out of the index and the app
     if (f.places) { e.primary = f.places[0]; e.related = f.places.slice(1); } // else «confirm»: places as found
     e.rule = 'owner_fix';
     e.fixReason = f.reason;
@@ -135,6 +136,8 @@ function main() {
   const parsed = [parseKisai(), parseIskafi(), parseSakhawi(), parsePages('ibnzubayr'), parsePages('zakariya')];
   const all = [...noorEntries(), ...parsed.flatMap(p => p.entries)].map(addRepeats);
   applyPlaceFixes(all);
+  const hidden = all.filter(e => e.hidden).map(e => ({ kind: 'owner_hidden', book: e.book, reason: e.hidden, text: e.text.slice(0, 120) }));
+  all.splice(0, all.length, ...all.filter(e => !e.hidden));
   const counters = {};
   const entries = all.map(e => {
     counters[e.book] = (counters[e.book] || 0) + 1;
@@ -144,7 +147,7 @@ function main() {
     return { id: `${e.book}-${counters[e.book]}`, book: e.book, places: [e.primary, ...e.related],
       text: e.text, page: e.page, rule: e.rule, review: !direct, ...(e.key ? { key: e.key } : {}) };
   });
-  const issues = parsed.flatMap((p, i) => p.issues.map(x => ({ book: PARSED[i], ...x })));
+  const issues = [...hidden, ...parsed.flatMap((p, i) => p.issues.map(x => ({ book: PARSED[i], ...x })))];
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify({ books: BOOKS, entries, issues }, null, 0));
   const by = b => entries.filter(e => e.book === b);
