@@ -51,9 +51,10 @@ document.getElementById('search').addEventListener('input', e => onSearch(e.targ
         return;
     }
     document.getElementById('loading').hidden = true;
-    Browse.renderAxis('type');
-    Browse.select('type', 'harf');
+    Browse.renderAxis('surah');
+    Browse.select('surah', 'baqarah');
     const id = decodeURIComponent(location.hash.slice(1));
-    openCluster(Data.byId.has(id) ? id : Data.ofType('harf')[0].id);
-    if (window.innerWidth <= 900) setView('browse');
+    const defaultId = Data.byId.has('bq_v_16') ? 'bq_v_16' : Data.ofSurah('baqarah')[0].id;
+    openCluster(Data.byId.has(id) ? id : defaultId);
+    if (window.innerWidth <= 900) setView('stage');
 })();
