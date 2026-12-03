@@ -58,3 +58,8 @@ document.getElementById('search').addEventListener('input', e => onSearch(e.targ
     openCluster(Data.byId.has(id) ? id : defaultId);
     if (window.innerWidth <= 900) setView('stage');
 })();
+
+// The site-wide service worker (../sw.js) serves this page offline once it has been opened.
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+}

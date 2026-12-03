@@ -9,6 +9,20 @@ const CACHE = 'miraj-itqan';
 const PRECACHE = [
   './',
   './index.html',
+  './v2/',
+  './v2/index.html',
+  './v2/css/base.css',
+  './v2/css/browse.css',
+  './v2/css/stage.css',
+  './v2/js/data.js',
+  './v2/js/fork.js',
+  './v2/js/browse.js',
+  './v2/js/stage.js',
+  './v2/js/quiz.js',
+  './v2/js/settings.js',
+  './v2/js/mushaf-search.js',
+  './v2/js/main.js',
+  './classic.html',
   './css/app.css',
   './css/card.css',
   './js/boot.js',
@@ -55,7 +69,7 @@ function store(event, request, response) {
 
 function fromCache(request) {
   return caches.match(request, { ignoreSearch: true })
-    .then(hit => hit || (request.mode === 'navigate' ? caches.match('./index.html') : undefined));
+    .then(hit => hit || (request.mode === 'navigate' ? caches.match('./v2/index.html') : undefined));
 }
 
 function networkFirst(event) {

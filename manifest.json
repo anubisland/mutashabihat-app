@@ -2,7 +2,7 @@
   "name": "متشابهات القرآن الكريم - معراج الإتقان",
   "short_name": "متشابهات القرآن",
   "description": "المنظومة المعرفية البصرية لضبط المتشابهات بالتدبر المكاني والقرائن السياقية",
-  "start_url": "./index.html",
+  "start_url": "./v2/",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
