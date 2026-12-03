@@ -38,7 +38,7 @@ const BOOKS = {
 };
 
 // Rules a human need not re-check: the book's/editor's own ayah number, or an exact quote.
-const DIRECT = new Set(['noor_reviewed', 'book_ayah_number', 'editor_reference', 'counted_group']);
+const DIRECT = new Set(['noor_reviewed', 'book_ayah_number', 'editor_reference', 'counted_group', 'owner_fix']);
 
 const plain = s => s.replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي')
   .replace(/[^ء-ي]+/g, ' ').trim();
@@ -113,10 +113,28 @@ function addRepeats(e) {
   return { ...e, related: hits.filter(h => h[1] !== e.primary[1]), rule: e.rule + '+repeats' };
 }
 
+// Reviewed corrections (tools/books/place-fixes.json): an entry, found by book and the start
+// of its text, gets the places a person read off the passage. A fix that matches no entry, or
+// more than one, stops the build, so a correction is never silently lost.
+function applyPlaceFixes(entries) {
+  const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, 'place-fixes.json'), 'utf8'));
+  const start = s => s.replace(/[ً-ْٰـ]/g, '').replace(/\s+/g, ' ').trim();
+  for (const f of fixes) {
+    const hits = entries.filter(e => e.book === f.book && start(e.text).startsWith(start(f.starts)));
+    if (hits.length !== 1) throw new Error(`place fix for ${f.book} «${f.starts}» matched ${hits.length} entries`);
+    const [e] = hits;
+    e.primary = f.places[0];
+    e.related = f.places.slice(1);
+    e.rule = 'owner_fix';
+    e.fixReason = f.reason;
+  }
+}
+
 function main() {
   const PARSED = ['kisai', 'iskafi', 'sakhawi', 'ibnzubayr', 'zakariya'];
   const parsed = [parseKisai(), parseIskafi(), parseSakhawi(), parsePages('ibnzubayr'), parsePages('zakariya')];
   const all = [...noorEntries(), ...parsed.flatMap(p => p.entries)].map(addRepeats);
+  applyPlaceFixes(all);
   const counters = {};
   const entries = all.map(e => {
     counters[e.book] = (counters[e.book] || 0) + 1;

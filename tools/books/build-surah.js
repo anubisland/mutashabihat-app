@@ -67,7 +67,7 @@ function keepComparable(e) {
   const [main, ...rest] = uniq;
   const kept = [main, ...rest.filter(p => {
     // a repetition note compares ayahs of one surah that need not share a phrase («لا أعبد ما تعبدون»)
-    const ok = sharedRun(main, p) >= MIN_SHARED || (p[0] === main[0] && REPEAT_NOTE.test(e.text) && !/ليس بتكرار|ليس تكرار|لا تكرار/.test(e.text));
+    const ok = e.rule === 'owner_fix' || sharedRun(main, p) >= MIN_SHARED || (p[0] === main[0] && REPEAT_NOTE.test(e.text) && !/ليس بتكرار|ليس تكرار|لا تكرار/.test(e.text));
     if (!ok) dropped.push({ id: e.id, main, place: p });
     return ok;
   })];
