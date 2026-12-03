@@ -4751,3 +4751,7 @@
             box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25) !important;
         }
 
+
+/* التبديل بين الواجهتين (المحتوى نفسه) */
+.ui-switch { font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid var(--gold-light); color: var(--gold-light); text-decoration: none; white-space: nowrap; }
+.ui-switch:hover, .ui-switch:focus-visible { background: rgba(255, 255, 255, 0.1); }

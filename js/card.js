@@ -102,8 +102,10 @@ function renderDabit(cluster) {
     const dabit = cluster.dabit || cluster.rhyme || '';
     const rhyme = cluster.rhyme && cluster.rhyme !== dabit ? cluster.rhyme : '';
     box.hidden = !dabit;
+    // a dabit taken from a book (al-Sakhawi's verse) is plain text with its source
+    const shown = cluster.dabitSource ? `${esc(dabit)} <small>— ${esc(cluster.dabitSource)}</small>` : dabit;
     box.innerHTML = dabit
-        ? `<i class="fa-solid fa-lightbulb"></i> <strong>الضابط:</strong> ${dabit}` +
+        ? `<i class="fa-solid fa-lightbulb"></i> <strong>الضابط:</strong> ${shown}` +
           (rhyme ? `<div class="card-dabit-rhyme">${rhyme}</div>` : '')
         : '';
 }
@@ -119,17 +121,24 @@ function section(title, body, extraTitle = '') {
         <div class="card-section-body">${body}</div></details>`;
 }
 
+const esc = s => String(s || '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+// Same labels as v2 (v2/js/stage.js sourcesBlock): verbatim or summary, the al-Iskafi
+// caution, and the places the book names that the card does not show.
 function sourcesHtml(cluster) {
     const srcs = cluster.sources || [];
     if (!srcs.length) return '';
     return `<div class="card-sources-list">${srcs.map(s => `
         <div class="card-source-item">
             <div class="card-source-head">
-                <strong>${s.shortName || s.bookName}</strong>
-                <span class="card-source-ref">ج${s.vol || '1'} • ص ${s.page || '—'}${s.num ? ` • مسألة ${s.num}` : ''}</span>
+                <strong>${esc(s.shortName || s.bookName)}</strong>
+                <span class="card-source-ref">ج${esc(s.vol || '1')} • ص ${esc(s.page || '—')}${s.num ? ` • مسألة ${esc(s.num)}` : ''}</span>
             </div>
-            <div class="card-source-author">${s.author || ''}${s.edition ? ` — ${s.edition}` : ''}</div>
-            <div class="card-source-excerpt">${s.excerpt || ''}</div>
+            <div class="card-source-author">${esc(s.author)}${s.edition ? ` — ${esc(s.edition)}` : ''}</div>
+            ${s.verbatim ? '<span class="card-badge-verified">نص الكتاب بحروفه</span>' : '<span class="card-badge-unverified">تلخيص، ليس نص الكتاب</span>'}
+            ${s.caution ? `<span class="card-badge-unverified">${esc(s.caution)}</span>` : ''}
+            ${s.notShown ? `<span class="card-badge-unverified">${esc(s.notShown)}</span>` : ''}
+            <div class="card-source-excerpt">${esc(s.excerpt)}</div>
         </div>`).join('')}</div>`;
 }
 
@@ -167,7 +176,7 @@ const TYPE_LABELS = {
     tarif: 'تعريف وتنكير', ifrad: 'اختلاف الصيغة', fasila: 'اختلاف الفاصلة',
     tamathul: 'التكرار والتماثل التام', sadr_ajuz: 'تشابه الصدر واختلاف الخاتمة',
     tarakumi: 'متشابه تراكمي ومنظومي', damir: 'الغيبة والخطاب', tadhkir: 'تذكير وتأنيث',
-    idgham: 'إدغام وفك', siyaq: 'قيد التنقية (معنوي)',
+    idgham: 'إدغام وفك', siyaq: 'قيد التنقية (معنوي)', tafarrud: 'لفظ لا نظير له',
 };
 const LOCATION_LABELS = { intra: 'داخل السورة', pair: 'بين سورتين', multi: 'بين عدة سور' };
 

@@ -212,3 +212,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
         border: 0; background: none; color: var(--teal); padding: 0; margin-bottom: 0.5rem;
     }
 }
+
+/* التبديل بين الواجهتين (المحتوى نفسه) */
+.settings { display: flex; align-items: center; gap: 0.5rem; }
+.ui-switch { font-size: 0.8rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid rgba(226, 194, 107, 0.6); color: #E2C26B; background: rgba(255, 255, 255, 0.1); text-decoration: none; white-space: nowrap; }
+.ui-switch:hover, .ui-switch:focus-visible { background: rgba(255, 255, 255, 0.2); }

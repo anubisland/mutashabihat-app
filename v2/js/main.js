@@ -59,6 +59,9 @@ document.getElementById('search').addEventListener('input', e => onSearch(e.targ
     if (window.innerWidth <= 900) setView('stage');
 })();
 
+// The home address (../index.html) opens the interface used last.
+try { localStorage.setItem('miraj-ui', 'modern'); } catch (e) { /* private mode: home opens v2 */ }
+
 // The site-wide service worker (../sw.js) serves this page offline once it has been opened.
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});

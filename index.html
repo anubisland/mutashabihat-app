@@ -4,14 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>معراج الإتقان — متشابهات القرآن</title>
-    <!-- The app's home is the «شجرة التفرّع» interface in v2/; the earlier interface is classic.html.
-         Old links keep working: the hash (a topic id) is carried over. -->
-    <meta http-equiv="refresh" content="0; url=v2/">
+    <!-- Two interfaces over the same data: the modern «شجرة التفرّع» (v2/, the default) and the
+         classic one (classic.html). The home address opens the one used last; a topic link
+         («#id») goes to v2, which opens topics by id. -->
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="app-icon.svg">
-    <script>location.replace('v2/' + location.hash);</script>
+    <script>
+        var ui = 'modern';
+        try { ui = localStorage.getItem('miraj-ui') || 'modern'; } catch (e) { /* storage blocked: default */ }
+        location.replace(ui === 'classic' && !location.hash ? 'classic.html' : 'v2/' + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=v2/"></noscript>
 </head>
 <body>
-    <p><a href="v2/">معراج الإتقان — متشابهات القرآن</a></p>
+    <p><a href="v2/">الواجهة الحديثة</a> · <a href="classic.html">الواجهة الكلاسيكية</a></p>
 </body>
 </html>
