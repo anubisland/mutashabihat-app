@@ -43,4 +43,18 @@ settingsMenu.addEventListener('click', e => {
     if (btn) Settings.set(btn.dataset.setting, btn.dataset.value);
 });
 
+const sourcesModal = document.getElementById('sourcesModal');
+const openSourcesBtn = document.getElementById('openSourcesBtn');
+const closeSourcesBtn = document.getElementById('closeSourcesBtn');
+if (openSourcesBtn && sourcesModal) {
+    openSourcesBtn.addEventListener('click', () => {
+        toggleSettings(false);
+        sourcesModal.hidden = false;
+    });
+}
+if (closeSourcesBtn && sourcesModal) {
+    closeSourcesBtn.addEventListener('click', () => { sourcesModal.hidden = true; });
+    sourcesModal.addEventListener('click', e => { if (e.target === sourcesModal) sourcesModal.hidden = true; });
+}
+
 Settings.load();

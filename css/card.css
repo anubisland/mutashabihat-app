@@ -227,6 +227,40 @@
     margin-inline-end: 0.25rem;
 }
 .type-tag.type-siyaq, .type-tag.type-location { color: var(--text-muted); }
+.type-tag.type-verified, .card-badge-verified {
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid #10b981;
+    color: #34d399;
+    padding: 0.1rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+body.light-theme .type-tag.type-verified,
+body.light-theme .card-badge-verified {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #10b981;
+}
+.card-sources-list { display: grid; gap: 0.55rem; }
+.card-source-item {
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    background: var(--bg-card-inner);
+    border: 1px solid var(--border-line);
+    border-inline-start: 3px solid var(--emerald);
+}
+.card-source-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 0.5rem; flex-wrap: wrap;
+}
+.card-source-head strong { color: var(--emerald); font-size: 0.88rem; }
+.card-source-ref {
+    font-size: 0.74rem; font-weight: 700; color: var(--gold);
+    background: var(--gold-glow); padding: 0.08rem 0.5rem; border-radius: 999px;
+}
+.card-source-author { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.15rem; }
+.card-source-excerpt { font-size: 0.86rem; line-height: 1.8; margin-top: 0.35rem; color: var(--text-main); }
 #stageCategoryPill { background: none; border: 0; padding: 0; }
 .type-filter {
     display: flex;

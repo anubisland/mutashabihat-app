@@ -21,8 +21,9 @@ const Browse = {
                 ${example ? `<span class="type-example">${example}</span>` : ''}
             </button>`;
         };
-        return `<p class="type-group">الفروق اللفظية</p>${TYPES.filter(([k]) => k !== 'siyaq').map(card).join('')}
-            <p class="type-group">وتشابه المعنى</p>${card(TYPES.find(([k]) => k === 'siyaq'))}`;
+        return `<p class="type-group">أولاً: المتشابه اللفظي (بأنواعه الدقيقة)</p>${TYPES.filter(t => t[3] === 'lafzi').map(card).join('')}
+            <p class="type-group">ثانياً: المتشابه التراكمي والمنظومي</p>${TYPES.filter(t => t[3] === 'tarakumi').map(card).join('')}
+            <p class="type-group">مواضع قيد المطابقة على الكتب (السور الأخرى)</p>${TYPES.filter(t => t[3] === 'pending').map(card).join('')}`;
     },
 
     // مثال حقيقي قصير من فرعَي شجرة موضع واحد، يطابق النوع نفسه:
@@ -49,9 +50,13 @@ const Browse = {
     },
 
     surahRows() {
-        return Data.surahs.map((s, i) => `<button class="surah-row" data-select="surah:${s.key}">
-            <span class="surah-num">${i + 1}</span><span class="surah-name">${s.name}</span>
-            <span class="surah-count">${s.clusters.length}</span></button>`).join('');
+        return Data.surahs.map((s, i) => {
+            const isVerified = s.clusters.length > 0 && s.clusters.every(c => c.verifiedByBooks);
+            return `<button class="surah-row" data-select="surah:${s.key}">
+                <span class="surah-num">${i + 1}</span>
+                <span class="surah-name">${s.name}${isVerified ? ' <span class="badge verified" style="font-size:0.68rem;">✓ موثّقة بالكتب</span>' : ''}</span>
+                <span class="surah-count">${s.clusters.length}</span></button>`;
+        }).join('');
     },
 
     juzGrid() {
@@ -79,9 +84,9 @@ const Browse = {
         document.getElementById('listMeta').textContent = list.length ? `${list.length} موضعاً` : (intro ? '' : 'لا مواضع هنا');
         document.getElementById('listIntro').innerHTML = intro;
         document.getElementById('listItems').innerHTML = list.slice(0, 400).map(c => `<li><button class="item" data-cluster="${c.id}">
-            <span class="item-refs">${refsLine(c)}</span>
+            <span class="item-refs">${refsLine(c)}${c.verifiedByBooks ? ' <span class="badge verified" style="font-size:0.65rem;">✓ موثّق</span>' : ''}</span>
             <span class="item-title">${c.title}</span>
-            <span class="chips">${(c.types || []).filter(t => t !== 'siyaq').map(t => `<span class="chip">${TYPE_NAME[t]}</span>`).join('')}</span>
+            <span class="chips">${(c.types || []).filter(t => t !== 'siyaq').map(t => `<span class="chip">${TYPE_NAME[t] || t}</span>`).join('')}</span>
         </button></li>`).join('');
         this.markItem(Stage.current && Stage.current.id);
     },

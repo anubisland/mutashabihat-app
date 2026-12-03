@@ -99,6 +99,47 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .seg { display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: var(--surface-2); }
 .seg button { flex: 1; padding: 0.35rem 0.4rem; border: 0; border-radius: 8px; background: none; color: var(--ink); font-size: 0.85rem; white-space: nowrap; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--teal); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.set-divider { height: 1px; background: var(--line); margin: 0.7rem 0 0.5rem; }
+.set-action-btn {
+    display: block; width: 100%; text-align: start; text-decoration: none;
+    padding: 0.5rem 0.65rem; margin-top: 0.35rem; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    font-size: 0.82rem; font-weight: 500;
+}
+.set-action-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+/* نافذة المصادر والمنهج العلمي */
+.sources-modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10, 25, 22, 0.65);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+}
+.sources-modal-backdrop[hidden] { display: none; }
+.sources-modal {
+    width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface); color: var(--ink);
+    border: 2px solid var(--teal); border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+    padding: 1.25rem 1.4rem;
+}
+.sources-modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--line); padding-bottom: 0.7rem; margin-bottom: 1rem;
+}
+.sources-modal-head h2 { margin: 0; font-size: 1.1rem; color: var(--teal); }
+.sources-modal-body h3 { font-size: 0.94rem; color: var(--gold); margin: 1rem 0 0.55rem; }
+.sources-methodology-box {
+    background: var(--teal-soft); border-inline-start: 4px solid var(--teal);
+    padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.88rem; line-height: 1.85;
+}
+.sources-methodology-box p { margin: 0.3rem 0 0; }
+.sources-book-list { display: grid; gap: 0.7rem; }
+.sources-status-box {
+    margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 10px;
+    background: var(--gold-soft); border: 1px solid var(--gold); font-size: 0.85rem; line-height: 1.85;
+}
+.sources-status-box ul { margin: 0.35rem 0 0; padding-inline-start: 1.25rem; }
 .search { display: block; padding: 0.9rem 1.25rem 0.4rem; }
 .search input {
     width: 100%;

@@ -65,6 +65,8 @@ function realign(parts) {
         if (!starts.length || starts.every(s => s === 0)) continue;
         let run = 0;
         while (seqs.every((q, v) => q[starts[v] + run] && q[starts[v] + run].n === seqs[0][s0 + run].n)) run++;
+        // Never slice off highlighted differing words that appear AFTER the shared run
+        if (parts.some((p, v) => starts[v] + run < p.diff.length)) continue;
         if (run && (!best || run > best.run)) best = { starts, run };
     }
     if (!best) return parts;

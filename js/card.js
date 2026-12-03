@@ -108,13 +108,29 @@ function renderDabit(cluster) {
         : '';
 }
 
-// «قال الكرماني…» وأمثالها لم تُطابَق بالكتب بعد، فيُعرض التوجيه بوصفه مقترحاً.
-const UNVERIFIED_NOTE = '<span class="card-badge-unverified">مقترح، لم يُراجَع على كتب التوجيه</span>';
+// «قال الكرماني…» وأمثالها لم تُطابَق بالكتب بعد، فيُعرض التوجيه بوصفه مقترحاً،
+// أما ما وُثّق بالكتب الثلاثة المعتمدة فيُعرض بشارة التوثيق ورقم الجزء والصفحة.
+const UNVERIFIED_NOTE = '<span class="card-badge-unverified">قيد المطابقة على الكتب المعتمدة</span>';
+const VERIFIED_NOTE = '<span class="card-badge-verified"><i class="fa-solid fa-check-double"></i> موثّق من أمهات الكتب</span>';
 
 function section(title, body, extraTitle = '') {
     if (!body) return '';
     return `<details><summary><span>${title} ${extraTitle}</span><i class="fa-solid fa-chevron-down"></i></summary>
         <div class="card-section-body">${body}</div></details>`;
+}
+
+function sourcesHtml(cluster) {
+    const srcs = cluster.sources || [];
+    if (!srcs.length) return '';
+    return `<div class="card-sources-list">${srcs.map(s => `
+        <div class="card-source-item">
+            <div class="card-source-head">
+                <strong>${s.shortName || s.bookName}</strong>
+                <span class="card-source-ref">ج${s.vol || '1'} • ص ${s.page || '—'}${s.num ? ` • مسألة ${s.num}` : ''}</span>
+            </div>
+            <div class="card-source-author">${s.author || ''}${s.edition ? ` — ${s.edition}` : ''}</div>
+            <div class="card-source-excerpt">${s.excerpt || ''}</div>
+        </div>`).join('')}</div>`;
 }
 
 function scaleHtml(cluster) {
@@ -127,10 +143,12 @@ function scaleHtml(cluster) {
 function renderCardSections(cluster) {
     const box = document.getElementById('cardSections');
     if (!box) return;
+    const badge = cluster.verifiedByBooks ? VERIFIED_NOTE : UNVERIFIED_NOTE;
     box.innerHTML = [
-        section('القاعدة', cluster.rule),
+        section('القاعدة والربط', cluster.rule),
         section('الموازنة بين المواضع', scaleHtml(cluster)),
-        section('التوجيه', cluster.alBurhan, UNVERIFIED_NOTE),
+        section('التوجيه العلمي', cluster.alBurhan, badge),
+        section('التوثيق بالجزء والصفحة من أمهات الكتب', sourcesHtml(cluster), cluster.sources && cluster.sources.length ? `<span class="card-badge-verified">${cluster.sources.length} مصادر</span>` : ''),
     ].join('');
     const open = getCardMode() === 'study';
     box.querySelectorAll('details').forEach(d => { d.open = open; });
@@ -143,19 +161,21 @@ function renderClusterCard(cluster, clusterIndex) {
     document.querySelectorAll('.card-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === getCardMode()));
 }
 
-// ── تصنيف المتشابه (tools/classify.js يكتب c.types و c.location) ──
-// الأسماء نفسها في tools/classify.js؛ تُعدَّل في الموضعين معاً.
+// ── تصنيف المتشابه (متطابق مع v2 وكتب المتشابهات المعتمدة) ──
 const TYPE_LABELS = {
-    taqdim: 'تقديم وتأخير', ziyada: 'زيادة ونقص', harf: 'إبدال حرف', tarif: 'تعريف وتنكير',
-    ifrad: 'اختلاف الصيغة', damir: 'الغيبة والخطاب', tadhkir: 'تذكير وتأنيث', idgham: 'إدغام وفك',
-    fasila: 'اختلاف الفاصلة', kalima: 'إبدال كلمة', siyaq: 'تشابه في المعنى والسياق',
+    taqdim: 'تقديم وتأخير', ziyada: 'زيادة ونقص', harf: 'إبدال حرف أو أداة', kalima: 'إبدال كلمة',
+    tarif: 'تعريف وتنكير', ifrad: 'اختلاف الصيغة', fasila: 'اختلاف الفاصلة',
+    tamathul: 'التكرار والتماثل التام', sadr_ajuz: 'تشابه الصدر واختلاف الخاتمة',
+    tarakumi: 'متشابه تراكمي ومنظومي', damir: 'الغيبة والخطاب', tadhkir: 'تذكير وتأنيث',
+    idgham: 'إدغام وفك', siyaq: 'قيد التنقية (معنوي)',
 };
 const LOCATION_LABELS = { intra: 'داخل السورة', pair: 'بين سورتين', multi: 'بين عدة سور' };
 
 function typeTagsHtml(c) {
+    const ver = c.verifiedByBooks ? `<span class="type-tag type-verified"><i class="fa-solid fa-check-double"></i> موثّق (${(c.sources || []).length} كتب)</span>` : '';
     const types = (c.types || []).map(t => `<span class="type-tag type-${t}">${TYPE_LABELS[t] || t}</span>`).join('');
     const loc = c.location ? `<span class="type-tag type-location">${LOCATION_LABELS[c.location]}</span>` : '';
-    return types + loc;
+    return ver + types + loc;
 }
 
 function populateTypeFilter() {

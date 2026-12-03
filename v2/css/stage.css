@@ -108,7 +108,41 @@
 .why-block p { margin: 0; line-height: 2; color: var(--ink); }
 .badge { font-size: 0.7rem; font-weight: 500; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--gold-soft); color: var(--gold); margin-inline-start: 0.3rem; }
 .badge.ok { background: var(--teal-soft); color: var(--teal); }
+.badge.verified { background: #0f5a45; color: #f3ebd3; font-weight: 600; }
+:root[data-theme="dark"] .badge.verified { background: #1c7c5e; color: #f5f2e8; }
 .badge.warn { background: var(--rose-soft); color: var(--rose); }
+.chip.verified-chip { background: #0f5a45; color: #f3ebd3; border-color: #0f5a45; font-weight: 600; }
+:root[data-theme="dark"] .chip.verified-chip { background: #1c7c5e; color: #f5f2e8; border-color: #1c7c5e; }
+
+/* بطاقات التوثيق المصدري من الكتب المعتمدة */
+.sources-block { border-top: 2px solid var(--teal-soft); }
+.source-cards { display: grid; gap: 0.65rem; margin-top: 0.55rem; }
+.source-cite-card {
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-inline-start: 3.5px solid var(--teal);
+}
+.source-cite-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.source-book-name { font-size: 0.88rem; color: var(--teal); font-weight: 600; }
+.source-ref-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    white-space: nowrap;
+}
+.source-author { font-size: 0.76rem; color: var(--ink-soft); margin-top: 0.15rem; }
+.source-excerpt { margin: 0.4rem 0 0 !important; font-size: 0.86rem; line-height: 1.85 !important; color: var(--ink); }
 
 /* نتائج البحث في المصحف */
 .list-intro { padding: 0 0.75rem; }

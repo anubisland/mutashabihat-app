@@ -10,11 +10,14 @@ const Stage = {
         this.current = c;
         this.fork = buildFork(c);
         this.active = 0;
-        const tags = (c.types || []).map(t => `<span class="chip">${TYPE_NAME[t]}</span>`).join('');
+        const tags = (c.types || []).map(t => `<span class="chip">${TYPE_NAME[t] || t}</span>`).join('');
+        const verifiedBadge = c.verifiedByBooks
+            ? `<span class="chip verified-chip">✓ موثّق في ${(c.sources || []).length} من أمهات الكتب</span>`
+            : '';
         document.getElementById('stage').innerHTML = `
             <button class="back-btn" type="button" data-back="list">→ المواضع</button>
             <header class="stage-head">
-                <div class="chips">${tags}<span class="chip muted">${LOCATION_NAME[c.location] || ''}</span></div>
+                <div class="chips">${verifiedBadge}${tags}<span class="chip muted">${LOCATION_NAME[c.location] || ''}</span></div>
                 <h1 class="stage-title">${c.title}</h1>
             </header>
             <div class="stage-grid">
@@ -59,17 +62,37 @@ const Stage = {
             ${branchNotes}
             ${c.rule ? `<section class="why-block"><h3>الربط بين المواضع</h3><p>${c.rule}</p></section>` : ''}
             ${c.alBurhan ? this.tawjihBlock(c) : ''}
-            ${tadabbur.map(t => `<section class="why-block"><h3>${t.h || 'تدبّر'}</h3><p>${t.d}</p></section>`).join('')}`;
+            ${this.sourcesBlock(c)}
+            ${!c.verifiedByBooks ? tadabbur.map(t => `<section class="why-block"><h3>${t.h || 'تدبّر'}</h3><p>${t.d}</p></section>`).join('') : ''}`;
     },
 
-    // التوجيه وحالة مراجعته: «روجع آلياً» يظهر دائماً، وما لم يُراجَع أو
-    // يحتاج عالماً يحمل class="unreviewed" فيخفيه الإعداد عند طلب ذلك
+    // التوجيه وحالة مراجعته: «موثّق بالكتب» و«روجع آلياً» يظهران دائماً، وما لم يُراجَع
+    // أو يحتاج عالماً يحمل class="unreviewed" فيخفيه الإعداد عند طلب ذلك
     tawjihBlock(c) {
         const state = {
+            books_verified: ['', 'badge verified', '✓ موثّق بالكتب المعتمدة'],
             auto: ['', 'badge ok', 'روجع آلياً'],
             flag: ['unreviewed', 'badge warn', 'يحتاج مراجعة عالم'],
-        }[c.tawjihReview] || ['unreviewed', 'badge', 'مقترح، لم يُراجَع'];
-        return `<section class="why-block ${state[0]}"><h3>التوجيه <span class="${state[1]}">${state[2]}</span></h3><p>${c.alBurhan}</p></section>`;
+        }[c.tawjihReview] || ['unreviewed', 'badge', 'مقترح، لم يُراجَع على الكتب'];
+        return `<section class="why-block ${state[0]}"><h3>التوجيه العلمي <span class="${state[1]}">${state[2]}</span></h3><p>${c.alBurhan}</p></section>`;
+    },
+
+    sourcesBlock(c) {
+        const srcs = c.sources || [];
+        if (!srcs.length) return '';
+        return `<section class="why-block sources-block">
+            <h3>التوثيق من أمهات كتب المتشابهات <span class="badge verified">${srcs.length} ${srcs.length === 1 ? 'مصدر' : srcs.length === 2 ? 'مصدران' : 'مصادر'}</span></h3>
+            <div class="source-cards">${srcs.map(s => `
+                <div class="source-cite-card">
+                    <div class="source-cite-head">
+                        <strong class="source-book-name">${escapeHtml(s.shortName || s.bookName)}</strong>
+                        <span class="source-ref-pill">ج${escapeHtml(s.vol || '1')} • ص ${escapeHtml(s.page || '—')}${s.num ? ` • مسألة ${escapeHtml(s.num)}` : ''}</span>
+                    </div>
+                    <div class="source-author">${escapeHtml(s.author || '')}${s.edition ? ` — ${escapeHtml(s.edition)}` : ''}</div>
+                    <p class="source-excerpt">${escapeHtml(s.excerpt || '')}</p>
+                </div>`).join('')}
+            </div>
+        </section>`;
     },
 
     toggleFull() {
