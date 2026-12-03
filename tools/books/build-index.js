@@ -15,6 +15,7 @@ const { parseKisai } = require('./parse-kisai');
 const { parseIskafi } = require('./parse-iskafi');
 const { parseSakhawi } = require('./parse-sakhawi');
 const { parsePages } = require('./parse-pages');
+const { verifyPlaces } = require('./verify-places');
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'data', 'books', 'index.json');
@@ -123,8 +124,7 @@ function applyPlaceFixes(entries) {
     const hits = entries.filter(e => e.book === f.book && start(e.text).startsWith(start(f.starts)));
     if (hits.length !== 1) throw new Error(`place fix for ${f.book} «${f.starts}» matched ${hits.length} entries`);
     const [e] = hits;
-    e.primary = f.places[0];
-    e.related = f.places.slice(1);
+    if (f.places) { e.primary = f.places[0]; e.related = f.places.slice(1); } // else «confirm»: places as found
     e.rule = 'owner_fix';
     e.fixReason = f.reason;
   }
@@ -138,8 +138,11 @@ function main() {
   const counters = {};
   const entries = all.map(e => {
     counters[e.book] = (counters[e.book] || 0) + 1;
+    // found by searching for wording: confirmed when the passage quotes its own main ayah
+    if (!DIRECT.has(e.rule.replace('+repeats', ''))) e = verifyPlaces(e);
+    const direct = DIRECT.has(e.rule.replace(/\+repeats|\+main_quoted/g, '')) || e.rule.includes('+main_quoted');
     return { id: `${e.book}-${counters[e.book]}`, book: e.book, places: [e.primary, ...e.related],
-      text: e.text, page: e.page, rule: e.rule, review: !DIRECT.has(e.rule.replace('+repeats', '')), ...(e.key ? { key: e.key } : {}) };
+      text: e.text, page: e.page, rule: e.rule, review: !direct, ...(e.key ? { key: e.key } : {}) };
   });
   const issues = parsed.flatMap((p, i) => p.issues.map(x => ({ book: PARSED[i], ...x })));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
