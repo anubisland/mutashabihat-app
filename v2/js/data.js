@@ -46,7 +46,15 @@ const Data = {
     },
 
     ofType(type) { return this.clusters.filter(c => (c.types || []).includes(type)); },
-    ofSurah(key) { return (this.surahs.find(s => s.key === key) || { clusters: [] }).clusters; },
+    // A topic is stored once, under the surah where it first occurs; a surah also lists the
+    // topics stored elsewhere that include one of its ayahs.
+    ofSurah(key) {
+        const s = this.surahs.find(x => x.key === key);
+        if (!s) return [];
+        const shared = this.clusters.filter(c => c.surahKey !== key
+            && (c.verses || []).some(v => normalize(verseSurah(v, c)).replace(/^ال/, '') === normalize(s.name).replace(/^ال/, '')));
+        return s.clusters.concat(shared);
+    },
     ofJuz(n) { return this.clusters.filter(c => (c.verses || []).some(v => Number(v.juz) === n)); },
     search(q) {
         const t = normalize(q);

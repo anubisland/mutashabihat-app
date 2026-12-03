@@ -10,7 +10,7 @@
 // Usage: node tools/books/build-index.js
 const fs = require('fs');
 const path = require('path');
-const { loadBook, placeQuotes, quoteIn, closestAyah } = require('./lib');
+const { loadBook, placeQuotes, quoteIn, closestAyah, findQuote } = require('./lib');
 const { parseKisai } = require('./parse-kisai');
 const { parseIskafi } = require('./parse-iskafi');
 const { parseSakhawi } = require('./parse-sakhawi');
@@ -28,9 +28,9 @@ const BOOKS = {
     edition: 'تحقيق د. محمد مصطفى آيدين، جامعة أم القرى', shamela: 1340, file: 'iskafi.txt',
     caution: 'نُسب إلى الاعتزال؛ يُراجع ما يمسّ العقيدة' },
   ibnzubayr: { title: 'ملاك التأويل القاطع بذوي الإلحاد والتعطيل', author: 'ابن الزبير الغرناطي', died: 708, kind: 'توجيه',
-    edition: 'دار الكتب العلمية، بيروت', shamela: 1419, file: 'pages (البقرة إلى الأعراف فقط)' },
+    edition: 'دار الكتب العلمية، بيروت', shamela: 1419, file: 'ibnzubayr.json (fetch-shamela.js)' },
   zakariya: { title: 'فتح الرحمن بكشف ما يلتبس في القرآن', author: 'زكريا الأنصاري', died: 926, kind: 'توجيه',
-    edition: 'تحقيق محمد علي الصابوني، دار القرآن الكريم', shamela: 9086, file: 'pages (البقرة إلى الأعراف فقط)' },
+    edition: 'تحقيق محمد علي الصابوني، دار القرآن الكريم', shamela: 9086, file: 'zakariya.txt' },
   kisai: { title: 'متشابه القرآن', author: 'الكسائي', died: 189, kind: 'ضبط',
     edition: 'تحقيق د. محمد محمد داود', shamela: 29986, file: 'kisai.txt' },
   sakhawi: { title: 'هداية المرتاب وغاية الحفاظ والطلاب', author: 'السخاوي', died: 643, kind: 'ضبط (منظومة)',
@@ -100,15 +100,28 @@ function noorEntries() {
   return out;
 }
 
+// A note on a repeated phrase («مكرر عشر مرات», «أعاده ثلاث مرات», «في تكراره») is filed
+// under one ayah; its places are every ayah of that surah holding the quoted phrase.
+const REPEAT = /كرر|تكرار|تكرر|مكرر|أعاده|أعادها|إعادة/; // «خمس مرات» also counts addresses, not phrases
+const NOT_REPEAT = /ليس بتكرار|ليس تكرار|لا تكرار|ليس هذا بتكرار/;
+function addRepeats(e) {
+  if (e.related.length || !REPEAT.test(e.text) || NOT_REPEAT.test(e.text)) return e;
+  const q = (e.text.match(/[﴿("]([^﴾()"]{4,120})[﴾)"]/) || [])[1];
+  if (!q || q.trim().split(/\s+/).length < 2) return e;
+  const hits = findQuote(q, e.primary[0], 40);
+  if (hits.length < 2 || hits.length > 40 || !hits.some(h => h[1] === e.primary[1])) return e;
+  return { ...e, related: hits.filter(h => h[1] !== e.primary[1]), rule: e.rule + '+repeats' };
+}
+
 function main() {
   const PARSED = ['kisai', 'iskafi', 'sakhawi', 'ibnzubayr', 'zakariya'];
   const parsed = [parseKisai(), parseIskafi(), parseSakhawi(), parsePages('ibnzubayr'), parsePages('zakariya')];
-  const all = [...noorEntries(), ...parsed.flatMap(p => p.entries)];
+  const all = [...noorEntries(), ...parsed.flatMap(p => p.entries)].map(addRepeats);
   const counters = {};
   const entries = all.map(e => {
     counters[e.book] = (counters[e.book] || 0) + 1;
     return { id: `${e.book}-${counters[e.book]}`, book: e.book, places: [e.primary, ...e.related],
-      text: e.text, page: e.page, rule: e.rule, review: !DIRECT.has(e.rule), ...(e.key ? { key: e.key } : {}) };
+      text: e.text, page: e.page, rule: e.rule, review: !DIRECT.has(e.rule.replace('+repeats', '')), ...(e.key ? { key: e.key } : {}) };
   });
   const issues = parsed.flatMap((p, i) => p.issues.map(x => ({ book: PARSED[i], ...x })));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });

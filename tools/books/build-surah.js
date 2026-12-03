@@ -21,6 +21,7 @@ const INDEX = path.join(ROOT, 'data', 'books', 'index.json');
 // verbal mutashabih and are left out.
 const SINGLE_OK = new Set(['kirmani', 'kisai']);
 const UNIQUE_NOTE = /ليس في القرآن|سائر القرآن|ليس مثله|غيره|جميع القرآن/;
+const REPEAT_NOTE = /كرر|تكرار|تكرر|مكرر|أعاده|أعادها|إعادة/;
 // A compared ayah must share at least this many consecutive words with the book's main
 // ayah; otherwise the placement is wrong or the comparison is of meaning, not wording.
 const MIN_SHARED = 2;
@@ -38,7 +39,7 @@ function topicsFor(surah, entries) {
       && (e.places.length > 1 || (e.originalSize === 1 && SINGLE_OK.has(e.book) && UNIQUE_NOTE.test(e.text))));
   // The tawjih books shape the topics first; a broad list («وسائر القرآن…», 7+ places) that
   // matches a topic adds its text there but not its places.
-  const broad = e => e.places.length > 6;
+  const broad = e => e.places.length > 6 && !e.rule.includes('+repeats'); // a repetition note is not a list
   mine.sort((x, y) => broad(x) - broad(y) || ORDER.indexOf(x.book) - ORDER.indexOf(y.book));
   const topics = [];
   for (const e of mine) {
@@ -65,7 +66,8 @@ function keepComparable(e) {
   const uniq = [...new Map(e.places.map(p => [key(p), p])).values()];
   const [main, ...rest] = uniq;
   const kept = [main, ...rest.filter(p => {
-    const ok = sharedRun(main, p) >= MIN_SHARED;
+    // a repetition note compares ayahs of one surah that need not share a phrase («لا أعبد ما تعبدون»)
+    const ok = sharedRun(main, p) >= MIN_SHARED || (p[0] === main[0] && REPEAT_NOTE.test(e.text) && !/ليس بتكرار|ليس تكرار|لا تكرار/.test(e.text));
     if (!ok) dropped.push({ id: e.id, main, place: p });
     return ok;
   })];
@@ -123,11 +125,19 @@ function buildCluster(surah, t, i, books) {
   };
 }
 
+// Usage: build-surah.js 2  |  build-surah.js 2-10  |  build-surah.js all
 function main() {
-  const surah = Number(process.argv[2]);
-  if (!Q[surah]) throw new Error('usage: node tools/books/build-surah.js <surah number>');
+  const arg = process.argv[2] || '';
+  const [a, b] = arg === 'all' ? [1, 114] : arg.split('-').map(Number);
+  if (!Q[a] || (b && !Q[b])) throw new Error('usage: node tools/books/build-surah.js <n | n-m | all>');
   const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
   const data = JSON.parse(fs.readFileSync(SURAHS, 'utf8'));
+  for (let s = a; s <= (b || a); s++) buildOne(s, index, data);
+  writeWithRetry(SURAHS, JSON.stringify(data)); // the file is kept on one line
+}
+
+function buildOne(surah, index, data) {
+  broadOnly.length = 0;
   const keyName = Object.keys(data).find(k => surahByName[normName(data[k].name)] === surah);
   if (!keyName) throw new Error('surah ' + surah + ' not in data/surahs.json');
   const topics = topicsFor(surah, index.entries)
@@ -137,16 +147,15 @@ function main() {
   const before = (data[keyName].clusters || []).length;
   Object.assign(data[keyName], { clusters, totalClusters: clusters.length, bookVerified: true,
     verifiedBooks: [...new Set(clusters.flatMap(c => c.sources.map(x => x.bookKey)))], builtFromBooks: true });
-  writeWithRetry(SURAHS, JSON.stringify(data)); // the file is kept on one line
   const by = {};
   for (const c of clusters) for (const t of c.types) by[t] = (by[t] || 0) + 1;
   console.log(`${keyName}: ${before} clusters -> ${clusters.length} (from books); comparisons ${clusters.filter(c => c.verses.length > 1).length},`
     + ` single-ayah notes ${clusters.filter(c => c.verses.length === 1).length}; placement to review ${clusters.filter(c => !c.verifiedByBooks).length}`);
-  console.log('types', JSON.stringify(by));
+  console.log('  types', JSON.stringify(by));
   writeReview(surah, keyName, clusters, before);
 }
 
-// docs/review/<key>-from-books.md: what the owner checks, cluster by cluster.
+// docs/review/books/<NNN>-<key>.md: what the owner checks, cluster by cluster.
 function writeReview(surah, keyName, clusters, before) {
   const ref = p => `${surahLabel(p[0])} ${p[1]}`;
   const L = [`# ${surahLabel(surah)}: المواضع المبنية من الكتب`, '',
@@ -167,7 +176,9 @@ function writeReview(surah, keyName, clusters, before) {
     'مسائل تعدّ مواضع لفظ واحد في سبعة مواضع فأكثر (غالبها للكسائي) ولم توافق موضعًا من كتب التوجيه؛ لا جذع مشترك لها يُرسم. تُراجع لتقرير عرضها.', '',
     '| النص | المواضع | أوله |', '|---|---|---|');
   for (const e of broadOnly) L.push(`| ${e.id} | ${e.places.map(ref).join('، ')} | ${e.text.slice(0, 60).replace(/\|/g, '/')}… |`);
-  fs.writeFileSync(path.join(ROOT, 'docs', 'review', `${keyName}-from-books.md`), L.join('\n') + '\n');
+  const dir = path.join(ROOT, 'docs', 'review', 'books');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${String(surah).padStart(3, '0')}-${keyName}.md`), L.join('\n') + '\n');
 }
 
 // OneDrive sometimes holds the file for a moment after it changes; try again briefly.

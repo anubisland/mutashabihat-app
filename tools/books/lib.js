@@ -8,7 +8,7 @@ const CACHE = path.join(__dirname, 'cache');
 
 // Older or alternative surah names used by the books.
 const ALIASES = {
-  9: ['براءة'], 17: ['بني إسرائيل', 'سبحان', 'الإسراء'], 40: ['المؤمن', 'غافر'], 41: ['حم السجدة', 'فصلت'],
+  1: ['أم القرآن', 'الفاتحة'], 9: ['براءة'], 17: ['بني إسرائيل', 'سبحان', 'الإسراء'], 40: ['المؤمن', 'غافر'], 41: ['حم السجدة', 'فصلت'],
   35: ['الملائكة'], 47: ['القتال'], 67: ['تبارك'], 76: ['هل أتى', 'الدهر'], 96: ['اقرأ'], 23: ['المؤمنين'],
   109: ['الكافرين'], 111: ['تبت'], 94: ['ألم نشرح', 'الانشراح'], 32: ['تنزيل السجدة', 'الم السجدة', 'السجدة'],
   42: ['حم عسق', 'الشورى'], 63: ['المنافقين'], 38: ['ص', 'صاد'], 50: ['ق'], 20: ['طه'], 36: ['يس'], 68: ['ن', 'القلم'],
@@ -97,7 +97,7 @@ function placeQuotes(statement, blockSurah, quoteRe, minWords = 3) {
     const named = surahsNamedIn(statement.slice(last, m.index));
     if (named.length) surah = named[named.length - 1].s;
     last = m.index + m[0].length;
-    const words = m[1].replace(/[ً-ٰٟـ]/g, '').replace(/\.{2,}|…|\(\d+\)|\d+/g, ' ').replace(/[^ء-ي\s]/g, ' ').trim().split(/\s+/);
+    const words = (m[1] || m[2] || "").replace(/[ً-ٰٟـ]/g, '').replace(/\.{2,}|…|\(\d+\)|\d+/g, ' ').replace(/[^ء-ي\s]/g, ' ').trim().split(/\s+/);
     // a one- or two-word quote is placed only right after its surah is named («وفي طه "اتبع"»)
     const shortOk = words.length >= 3 || named.length > 0;
     const hits = words.length >= minWords && shortOk ? findQuote(words.slice(0, 8).join(' '), surah, 2) : [];

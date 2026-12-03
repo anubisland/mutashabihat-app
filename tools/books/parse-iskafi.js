@@ -88,7 +88,7 @@ function quotePlaces(statement, blockSurah) {
   return placeQuotes(statement.replace(/\(\d{1,3}\)/g, ' '), blockSurah, /\(([^()]{8,400})\)/g);
 }
 
-module.exports = { parseIskafi };
+module.exports = { parseIskafi, refsIn };
 
 if (require.main === module) {
   const { entries, issues } = parseIskafi();

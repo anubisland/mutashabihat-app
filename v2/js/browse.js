@@ -51,11 +51,12 @@ const Browse = {
 
     surahRows() {
         return Data.surahs.map((s, i) => {
-            const isVerified = s.clusters.length > 0 && s.clusters.every(c => c.verifiedByBooks);
+            // every source card in the surah quotes its book verbatim
+            const isVerified = s.clusters.length > 0 && s.clusters.every(c => (c.sources || []).length && c.sources.every(x => x.verbatim));
             return `<button class="surah-row" data-select="surah:${s.key}">
                 <span class="surah-num">${i + 1}</span>
-                <span class="surah-name">${s.name}${isVerified ? ' <span class="badge verified" style="font-size:0.68rem;">✓ موثّقة بالكتب</span>' : ''}</span>
-                <span class="surah-count">${s.clusters.length}</span></button>`;
+                <span class="surah-name">${s.name}${isVerified ? ' <span class="badge verified" style="font-size:0.68rem;">✓ من الكتب بنصوصها</span>' : ''}</span>
+                <span class="surah-count">${Data.ofSurah(s.key).length}</span></button>`;
         }).join('');
     },
 

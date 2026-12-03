@@ -46,9 +46,9 @@ node tools/books/compare.js         # يكتب data/books/comparison.json و doc
 ### بناء سورة من الكتب
 
 ```powershell
-node tools/books/build-surah.js 2   # يستبدل مواضع البقرة في data/surahs.json بمواضع مبنية من الكتب، ويكتب docs/review/baqarah-from-books.md
+node tools/books/build-surah.js all   # يبني مواضع كل سورة من الكتب في data/surahs.json، ويكتب docs/review/books/NNN-<سورة>.md (أو: 2، أو 2-10)
 ```
 
 - كل بطاقة مصدر فيها نص الكتاب بحروفه (`verbatim: true`) مع الجزء والصفحة، وما حُدّد موضعه بالبحث عن اللفظ يحمل `placementReview`.
 - تلوين الفرق ونوعه (`typesComputed: true`) محسوبان من نص المصحف في `tools/books/verse-diff.js`.
-- ابن الزبير وزكريا الأنصاري من صفحات الشاملة في `tools/books/cache/pages/` (البقرة إلى الأعراف فقط حاليًّا).
+- ابن الزبير وزكريا الأنصاري (الكتاب كاملًا: الأول من الشاملة بـ fetch-shamela.js، والثاني من OpenITI).
