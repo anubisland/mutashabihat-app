@@ -5,9 +5,10 @@
 // statement before the question are taken, so ayahs cited in the answer as evidence are not
 // mistaken for compared places.
 // Doctrine note: al-Iskafi is reported to have had Mu'tazili leanings (docs/research/mutashabihat-sources.md §1.2).
-const { loadBook, tidy, surahId, surahsNamedIn, ayahCount, findQuote, quoteIn } = require('./lib');
+const { loadBook, tidy, surahId, surahsNamedIn, ayahCount, quoteIn, placeQuotes } = require('./lib');
 
-const SECTION = /^#\s*(?:\[?\d+\]?\s*)?\[?الآية\s+ال\S+[^\n]*$/gm;
+// «الآية التي في سورة آل عمران…» inside a section is a reference, not a new section.
+const SECTION = /^#\s*(?:\[?\d+\]?\s*)?\[?الآية\s+(?!التي|الذي)ال\S+[^\n]*$/gm;
 const QUESTION = /للسائل أن يسأل|للسائل أن يقول|فالجواب|والجواب|الجواب/;
 
 function parseIskafi() {
@@ -72,7 +73,7 @@ function refsIn(text, blockSurah) {
 // words occur in exactly one ayah there.
 function quotePlaces(statement, blockSurah) {
   const out = [];
-  let last = 0;
+
   const add = p => { if (!out.some(o => o[0] === p[0] && o[1] === p[1])) out.push(p); };
   // The editor's number inside a quote: «… فإليه تجأرون (53) …» -> ayah 53 of the surah in force.
   let surah = blockSurah, from = 0;
@@ -84,16 +85,7 @@ function quotePlaces(statement, blockSurah) {
     from = m.index;
   }
   if (out.length) return out;
-  statement = statement.replace(/\(\d{1,3}\)/g, ' ');
-  for (const m of statement.matchAll(/\(([^()]{8,400})\)/g)) {
-    const named = surahsNamedIn(statement.slice(last, m.index));
-    last = m.index + m[0].length;
-    const s = named.length ? named[named.length - 1].s : blockSurah;
-    const words = m[1].replace(/\.{2,}|…|\(\d+\)|\d+/g, ' ').replace(/[^ء-ي\s]/g, ' ').trim().split(/\s+/);
-    const hits = words.length >= 3 ? findQuote(words.slice(0, 8).join(' '), s, 2) : [];
-    if (hits.length === 1 && !out.some(o => o[0] === hits[0][0] && o[1] === hits[0][1])) out.push(hits[0]);
-  }
-  return out;
+  return placeQuotes(statement.replace(/\(\d{1,3}\)/g, ' '), blockSurah, /\(([^()]{8,400})\)/g);
 }
 
 module.exports = { parseIskafi };

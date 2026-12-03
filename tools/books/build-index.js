@@ -10,10 +10,11 @@
 // Usage: node tools/books/build-index.js
 const fs = require('fs');
 const path = require('path');
-const { loadBook } = require('./lib');
+const { loadBook, placeQuotes, quoteIn, closestAyah } = require('./lib');
 const { parseKisai } = require('./parse-kisai');
 const { parseIskafi } = require('./parse-iskafi');
 const { parseSakhawi } = require('./parse-sakhawi');
+const { parsePages } = require('./parse-pages');
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'data', 'books', 'index.json');
@@ -26,6 +27,10 @@ const BOOKS = {
   iskafi: { title: 'درة التنزيل وغرة التأويل', author: 'الخطيب الإسكافي', died: 420, kind: 'توجيه',
     edition: 'تحقيق د. محمد مصطفى آيدين، جامعة أم القرى', shamela: 1340, file: 'iskafi.txt',
     caution: 'نُسب إلى الاعتزال؛ يُراجع ما يمسّ العقيدة' },
+  ibnzubayr: { title: 'ملاك التأويل القاطع بذوي الإلحاد والتعطيل', author: 'ابن الزبير الغرناطي', died: 708, kind: 'توجيه',
+    edition: 'دار الكتب العلمية، بيروت', shamela: 1419, file: 'pages (البقرة إلى الأعراف فقط)' },
+  zakariya: { title: 'فتح الرحمن بكشف ما يلتبس في القرآن', author: 'زكريا الأنصاري', died: 926, kind: 'توجيه',
+    edition: 'تحقيق محمد علي الصابوني، دار القرآن الكريم', shamela: 9086, file: 'pages (البقرة إلى الأعراف فقط)' },
   kisai: { title: 'متشابه القرآن', author: 'الكسائي', died: 189, kind: 'ضبط',
     edition: 'تحقيق د. محمد محمد داود', shamela: 29986, file: 'kisai.txt' },
   sakhawi: { title: 'هداية المرتاب وغاية الحفاظ والطلاب', author: 'السخاوي', died: 643, kind: 'ضبط (منظومة)',
@@ -58,19 +63,46 @@ function pageFinder(file) {
   };
 }
 
+// The passage's first quote must occur in its ayah; when it does not, the passage is placed
+// again by its quotes. Entries Noor left without a compared ayah («وفي الأعراف ﴿فأرسلنا﴾»)
+// get them by quote search. Both outcomes are marked for review.
+const QUOTES = /[﴿(]([^﴾()]{2,200})[﴾)]/g;
+function checkNoorPlace(text, primary, related) {
+  let rule = 'noor_reviewed';
+  const first = (text.match(/[﴿(]([^﴾()]{2,200})[﴾)]/) || [])[1];
+  if (first && first.trim().split(/\s+/).length >= 2 && !quoteIn(first, ...primary)) {
+    // the book files the passage under this surah, so its ayah must stay in this surah
+    const again = placeQuotes(text, primary[0], new RegExp(QUOTES.source, 'g'), 2);
+    const own = again.find(p => p[0] === primary[0] && quoteIn(first, ...p)) || closestAyah(first, primary[0]);
+    if (own) {
+      const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+      related = [...again.filter(p => !same(p, own)), ...related.filter(r => !again.some(a => same(a, r)))];
+      primary = own;
+      rule = 'noor_replaced_by_quote';
+    } else rule = 'noor_quote_mismatch';
+  }
+  if (!related.length) {
+    const extra = placeQuotes(text, primary[0], new RegExp(QUOTES.source, 'g'), 2)
+      .filter(p => !(p[0] === primary[0] && p[1] === primary[1]));
+    if (extra.length) { related = extra; rule += '+related_by_quote'; }
+  }
+  return { primary, related, rule };
+}
+
 function noorEntries() {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'books', 'kirmani-ibnjamaa.json'), 'utf8'));
   const finders = { kirmani: pageFinder('kirmani.txt'), ibnjamaa: pageFinder('jamaa.txt') };
   const out = [];
   for (const s in data) for (const card of data[s]) for (const src of card.sources) {
-    out.push({ book: src.book, primary: [+s, card.ayah], related: card.related, rule: 'noor_reviewed',
+    out.push({ book: src.book, ...checkNoorPlace(src.text, [+s, card.ayah], card.related),
       text: src.text, page: finders[src.book](src.text) });
   }
   return out;
 }
 
 function main() {
-  const parsed = [parseKisai(), parseIskafi(), parseSakhawi()];
+  const PARSED = ['kisai', 'iskafi', 'sakhawi', 'ibnzubayr', 'zakariya'];
+  const parsed = [parseKisai(), parseIskafi(), parseSakhawi(), parsePages('ibnzubayr'), parsePages('zakariya')];
   const all = [...noorEntries(), ...parsed.flatMap(p => p.entries)];
   const counters = {};
   const entries = all.map(e => {
@@ -78,7 +110,7 @@ function main() {
     return { id: `${e.book}-${counters[e.book]}`, book: e.book, places: [e.primary, ...e.related],
       text: e.text, page: e.page, rule: e.rule, review: !DIRECT.has(e.rule), ...(e.key ? { key: e.key } : {}) };
   });
-  const issues = parsed.flatMap((p, i) => p.issues.map(x => ({ book: ['kisai', 'iskafi', 'sakhawi'][i], ...x })));
+  const issues = parsed.flatMap((p, i) => p.issues.map(x => ({ book: PARSED[i], ...x })));
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify({ books: BOOKS, entries, issues }, null, 0));
   const by = b => entries.filter(e => e.book === b);

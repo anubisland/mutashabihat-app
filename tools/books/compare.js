@@ -16,9 +16,14 @@ const ROOT = path.join(__dirname, '..', '..');
 const START = 'const surahsData = ';
 
 function loadClusters() {
-  const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const a = src.indexOf('{', src.indexOf(START));
-  const data = JSON.parse(src.slice(a, src.indexOf('\n};', a) + 2));
+  const json = path.join(ROOT, 'data', 'surahs.json');
+  let data;
+  if (fs.existsSync(json)) data = JSON.parse(fs.readFileSync(json, 'utf8'));
+  else { // older layout: the data inline in index.html
+    const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const a = src.indexOf('{', src.indexOf(START));
+    data = JSON.parse(src.slice(a, src.indexOf('\n};', a) + 2));
+  }
   const out = [];
   for (const key in data) for (const c of data[key].clusters) {
     const places = [];

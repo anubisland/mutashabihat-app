@@ -42,3 +42,13 @@ node tools/books/compare.js         # يكتب data/books/comparison.json و doc
 
 الكتب: الكرماني وابن جماعة (من فهرسة تطبيق «نور» المراجَعة، `data/books/kirmani-ibnjamaa.json`)، والإسكافي، والكسائي، والسخاوي.
 كل مسألة تحمل `rule` يبيّن كيف حُدّدت آيتها، و`review: true` لما حُدّد بالبحث عن اللفظ لا برقم المحقق.
+
+### بناء سورة من الكتب
+
+```powershell
+node tools/books/build-surah.js 2   # يستبدل مواضع البقرة في data/surahs.json بمواضع مبنية من الكتب، ويكتب docs/review/baqarah-from-books.md
+```
+
+- كل بطاقة مصدر فيها نص الكتاب بحروفه (`verbatim: true`) مع الجزء والصفحة، وما حُدّد موضعه بالبحث عن اللفظ يحمل `placementReview`.
+- تلوين الفرق ونوعه (`typesComputed: true`) محسوبان من نص المصحف في `tools/books/verse-diff.js`.
+- ابن الزبير وزكريا الأنصاري من صفحات الشاملة في `tools/books/cache/pages/` (البقرة إلى الأعراف فقط حاليًّا).

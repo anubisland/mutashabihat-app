@@ -87,4 +87,38 @@ function findQuote(quote, s = null, limit = 40) {
   return hits;
 }
 
-module.exports = { CACHE, surahId, surahsNamedIn, loadBook, tidy, quoteIn, findQuote, ayahCount, skelWords };
+// Places each quoted ayah in `statement` (quotes matched by `quoteRe`, group 1): it is looked
+// up in the surah named most recently before it (else `blockSurah`) and kept only when its
+// first words occur in exactly one ayah there. Returns [[surah, ayah], …] in order.
+function placeQuotes(statement, blockSurah, quoteRe, minWords = 3) {
+  const out = [];
+  let surah = blockSurah, last = 0;
+  for (const m of statement.matchAll(quoteRe)) {
+    const named = surahsNamedIn(statement.slice(last, m.index));
+    if (named.length) surah = named[named.length - 1].s;
+    last = m.index + m[0].length;
+    const words = m[1].replace(/[ً-ٰٟـ]/g, '').replace(/\.{2,}|…|\(\d+\)|\d+/g, ' ').replace(/[^ء-ي\s]/g, ' ').trim().split(/\s+/);
+    // a one- or two-word quote is placed only right after its surah is named («وفي طه "اتبع"»)
+    const shortOk = words.length >= 3 || named.length > 0;
+    const hits = words.length >= minWords && shortOk ? findQuote(words.slice(0, 8).join(' '), surah, 2) : [];
+    if (hits.length === 1 && !out.some(o => o[0] === hits[0][0] && o[1] === hits[0][1])) out.push(hits[0]);
+  }
+  return out;
+}
+
+// The single ayah of surah `s` that holds most of the quote's words (at least 3/4 of them,
+// in order), for quotes that differ from the mushaf by a word («لا يعلمون» for «لا يعقلون»).
+function closestAyah(quote, s) {
+  const q = skelWords(quote);
+  if (q.length < 3) return null;
+  let best = null, second = 0;
+  for (let a = 1; a <= ayahCount(s); a++) {
+    const w = skelOf(s, a).trim().split(' ');
+    let n = 0, at = 0;
+    for (const x of q) { const k = w.indexOf(x, at); if (k >= 0) { n++; at = k + 1; } }
+    if (!best || n > best.n) { second = best ? best.n : 0; best = { a, n }; } else if (n > second) second = n;
+  }
+  return best && best.n >= Math.ceil(q.length * 0.75) && best.n > second ? [s, best.a] : null;
+}
+
+module.exports = { closestAyah, placeQuotes, CACHE, surahId, surahsNamedIn, loadBook, tidy, quoteIn, findQuote, ayahCount, skelWords };

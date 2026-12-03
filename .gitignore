@@ -18,3 +18,6 @@ inject_*.js
 tools/books/baqarah/
 tools/books/long_surahs/
 tools/books/*_meta.json
+
+# Book text caches (re-downloaded by tools/books/fetch-books.sh)
+tools/books/cache/

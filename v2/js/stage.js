@@ -10,7 +10,7 @@ const Stage = {
         this.current = c;
         this.fork = buildFork(c);
         this.active = 0;
-        const tags = (c.types || []).map(t => `<span class="chip">${TYPE_NAME[t] || t}</span>`).join('');
+        const tags = (c.types || []).map(t => `<span class="chip"${c.typesComputed ? ' title="نوع الفرق محسوب آليًّا من نص المصحف"' : ''}>${TYPE_NAME[t] || t}</span>`).join('');
         const verifiedBadge = c.verifiedByBooks
             ? `<span class="chip verified-chip">✓ موثّق في ${(c.sources || []).length} من أمهات الكتب</span>`
             : '';
@@ -30,7 +30,7 @@ const Stage = {
             <div class="stage-grid">
                 <section class="tree-pane" aria-label="شجرة التفرّع">
                     <div id="forkHost">${renderFork(c, this.fork, { active: 0 })}</div>
-                    ${c.dabit || c.rhyme ? `<p class="dabit"><b>الضابط</b> ${c.dabit || c.rhyme}</p>` : ''}
+                    ${c.dabit || c.rhyme ? `<p class="dabit"><b>الضابط</b> ${c.dabitSource ? `${escapeHtml(c.dabit)} <small>— ${escapeHtml(c.dabitSource)}</small>` : c.dabit || c.rhyme}</p>` : ''}
                     <div class="tree-actions">
                         <button type="button" class="pill" data-action="quiz">المسبار: اختبر نفسك</button>
                         <button type="button" class="pill ghost" data-action="full">الآيات كاملة</button>
@@ -96,7 +96,11 @@ const Stage = {
                         <span class="source-ref-pill">ج${escapeHtml(s.vol || '1')} • ص ${escapeHtml(s.page || '—')}${s.num ? ` • مسألة ${escapeHtml(s.num)}` : ''}</span>
                     </div>
                     <div class="source-author">${escapeHtml(s.author || '')}${s.edition ? ` — ${escapeHtml(s.edition)}` : ''}</div>
-                    <p class="source-excerpt">${escapeHtml(s.excerpt || '')}</p>
+                    ${s.verbatim ? '<span class="badge verified">نص الكتاب بحروفه</span>' : '<span class="badge warn">تلخيص، ليس نص الكتاب</span>'}
+                    ${s.placementReview ? `<span class="badge warn">${escapeHtml(s.placementReview)}</span>` : ''}
+                    ${s.caution ? `<span class="badge warn">${escapeHtml(s.caution)}</span>` : ''}
+                    ${s.notShown ? `<span class="badge">${escapeHtml(s.notShown)}</span>` : ''}
+                    <p class="source-excerpt${s.verbatim ? ' verbatim' : ''}">${escapeHtml(s.excerpt || '')}</p>
                 </div>`).join('')}
             </div>
         </section>`;

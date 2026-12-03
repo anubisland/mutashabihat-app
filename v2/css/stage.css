@@ -207,3 +207,7 @@
 :root[data-mode="quick"] .why-pane { display: none; }
 :root[data-mode="quick"] .stage-grid { grid-template-columns: minmax(0, 1fr); }
 :root[data-unreviewed="hide"] .unreviewed { display: none; }
+
+/* نصوص الكتب الحرفية قد تطول (الإسكافي صفحات)؛ تُقرأ داخل إطارها */
+.source-excerpt.verbatim { max-height: 18em; overflow-y: auto; padding-inline-end: 0.4rem; }
+.source-cite-card .badge { white-space: normal; margin: 0.25rem 0 0; margin-inline-end: 0.3rem; }
