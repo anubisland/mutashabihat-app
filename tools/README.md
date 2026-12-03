@@ -31,3 +31,14 @@ node tools/review-report.js   # يكتب docs/review/quran-text-review.md
 node tools/check-quotes.js        # يكتب quotes-report.json: found / near / notFound
 node tools/propose-quote-fixes.js  # مقترحات للمراجعة فقط، يكتب فوق quote-fixes.json (احفظه أولاً)
 ```
+
+# فهرس كتب المتشابه ومقارنته بالبرنامج (`tools/books/`)
+
+```powershell
+sh tools/books/fetch-books.sh       # ينزّل نصوص الكتب من OpenITI (عن الشاملة) إلى tools/books/cache
+node tools/books/build-index.js     # يكتب data/books/index.json: كل مسألة بنصها الحرفي وآياتها وصفحتها
+node tools/books/compare.js         # يكتب data/books/comparison.json و docs/research/books-vs-app.md
+```
+
+الكتب: الكرماني وابن جماعة (من فهرسة تطبيق «نور» المراجَعة، `data/books/kirmani-ibnjamaa.json`)، والإسكافي، والكسائي، والسخاوي.
+كل مسألة تحمل `rule` يبيّن كيف حُدّدت آيتها، و`review: true` لما حُدّد بالبحث عن اللفظ لا برقم المحقق.
