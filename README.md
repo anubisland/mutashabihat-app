@@ -2,8 +2,8 @@
 
 > **المنظومة المعرفية البصرية التفاعلية لضبط وتدبر متشابهات القرآن الكريم بالقرائن السياقية والضوابط النظمية**
 
-## 🌟 الرابط المباشر للمنظومة (GitHub Pages)
-👉 **[افتح تطبيق معراج الإتقان الآن](https://melwazeer.github.io/miraj-alitqan/)**
+## 🌟 الرابط المباشر للمنظومة
+👉 **[افتح تطبيق معراج الإتقان الآن](https://mutashabihat.elwazir.org/)**
 
 ---
 
@@ -30,7 +30,9 @@
 ## 🗂️ بنية المشروع
 | المسار | المحتوى |
 |---|---|
-| `index.html` | هيكل الصفحة فقط |
+| `index.html` | يحوّل إلى الواجهة الحديثة (`v2/`) أو الكلاسيكية (`classic.html`) |
+| `v2/` | الواجهة الحديثة «شجرة التفرّع» |
+| `classic.html` | الواجهة الكلاسيكية |
 | `css/app.css` | التنسيق |
 | `js/boot.js` | يحمّل البيانات ثم التطبيق، ويسجّل الـ Service Worker |
 | `js/app.js` | منطق التطبيق |
@@ -45,4 +47,4 @@
 
 ## Hosting
 
-Served at https://mutashabihat.elwazir.org (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (ships only the runtime files; needs `cloudflared` access to the server). All paths are relative, so the GitHub Pages copy keeps working unchanged.
+Served at https://mutashabihat.elwazir.org (self-hosted). Plain static HTML/CSS/JS, no build step. Run locally with `python3 -m http.server 8000` from the repo root and open http://localhost:8000/. Deploy with `scripts/deploy_elwazir.sh` (ships only the runtime files; needs `cloudflared` access to the server). All paths are relative, so the GitHub Pages copy keeps working unchanged.
