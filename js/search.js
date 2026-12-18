@@ -328,7 +328,7 @@ function handleSmartSearch() {
         <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
             <i class="fa-solid fa-circle-question" style="font-size: 2.2rem; color: var(--text-muted); opacity: 0.5; margin-bottom: 0.8rem;"></i>
             <div style="font-size: 0.95rem; color: #fff; font-weight: 700; margin-bottom: 0.4rem;">
-                لم يتم العثور على نتائج مطابقة لـ "${rawQuery}"
+                لم يتم العثور على نتائج مطابقة لـ "${rawQuery.replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`)}"
             </div>
             <p style="font-size: 0.78rem; line-height: 1.6; max-width: 440px; margin: 0 auto;">
                 تأكد من صحة الكلمة، أو جرب توسيع النطاق إلى <button onclick="setSearchScope('quran', document.getElementById('scopeQuran'))" style="background:none; border:none; color:var(--gold); font-weight:700; text-decoration:underline; cursor:pointer;">القرآن كاملاً</button>، أو كتابة جزء أوضح من الآية.

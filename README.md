@@ -42,3 +42,7 @@
 
 ---
 **صدقة جارية لوجه الله تعالى لخدمة كتاب الله وحفاظه**
+
+## Hosting
+
+Served at https://mutashabihat.elwazir.org (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (ships only the runtime files; needs `cloudflared` access to the server). All paths are relative, so the GitHub Pages copy keeps working unchanged.
